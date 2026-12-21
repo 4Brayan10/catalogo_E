@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Yuyay | Momentos que cobran vida</title>
+
+    <!-- Fuente Google -->
+    <link
+      href="https://fonts.googleapis.com/css?family=Montserrat:400,500,600,700"
+      rel="stylesheet"
+    />
+
+    <!-- Bootstrap -->
+    <link type="text/css" rel="stylesheet" href="css/bootstrap.min.css" />
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="css/font-awesome.min.css" />
+
+    <!-- Estilos base -->
+    <link type="text/css" rel="stylesheet" href="css/style.css" />
+
+    <!-- Tema personalizable Yuyay -->
+    <link type="text/css" rel="stylesheet" href="css/yuyay-theme.css" />
+  </head>
+  <body>
+    <!-- Botón flotante WhatsApp -->
+    <a
+      id="yuyay-wa-float"
+      class="btn-whatsapp-yuyay"
+      href="#"
+      target="_blank"
+      rel="noopener"
+      title="Contáctanos por WhatsApp"
+    >
+      <i class="fa fa-whatsapp"></i>
+    </a>
+
+    <!-- HEADER -->
+    <header>
+      <!-- Encabezado superior -->
+      <div id="top-header">
+        <div class="container">
+          <ul class="header-links pull-left">
+            <li><a id="yuyay-top-phone" href="#"><i class="fa fa-phone"></i></a></li>
+            <li><a id="yuyay-top-email" href="#"><i class="fa fa-envelope-o"></i></a></li>
+            <li><a id="yuyay-top-location" href="#"><i class="fa fa-map-marker"></i></a></li>
+          </ul>
+          <ul class="header-links pull-right">
+            <li><a id="yuyay-top-currency" href="#"></a></li>
+            <li>
+              <a href="#" data-open-manage="quotes">
+                <i class="fa fa-inbox"></i> Cotizaciones
+                <span class="badge" id="yuyay-quotes-badge" style="background:var(--yuyay-accent); color:#fff; margin-left:4px;"></span>
+              </a>
+            </li>
+            <li>
+              <a href="#" data-open-manage="category">
+                <i class="fa fa-sliders"></i> Admin / Catálogo
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <!-- /Encabezado superior -->
+
+      <!-- Encabezado principal (blanco para resaltar el logo navideño) -->
+      <div id="header">
+        <div class="container">
+          <div class="row" style="display:flex; align-items:center; flex-wrap:wrap;">
+            <!-- Logo Yuyay Navidad -->
+            <div class="col-md-3 col-xs-12">
+              <div class="header-logo">
+                <a href="index.html" class="yuyay-logo-link">
+                  <img
+                    id="yuyay-logo-img"
+                    class="yuyay-logo-img"
+                    src="img/yuyay/logo-yuyay-navidad.jpg"
+                    alt="Yuyay - Momentos que cobran vida"
+                  />
+                </a>
+              </div>
+            </div>
+            <!-- /Logo -->
+
+            <!-- Barra de búsqueda -->
+            <div class="col-md-6 col-xs-12">
+              <div class="header-search">
+                <form id="yuyay-search-form">
+                  <select class="input-select" id="yuyay-search-category">
+                    <option value="all">Todas las categorías</option>
+                  </select>
+                  <input
+                    class="input"
+                    id="yuyay-search-input"
+                    placeholder="Buscar tarjetas, bodas, XV años, catálogos..."
+                  />
+                  <button type="submit" class="search-btn">Buscar</button>
+                </form>
+              </div>
+            </div>
+            <!-- /Barra de búsqueda -->
+
+            <!-- Favoritos y Carrito -->
+            <div class="col-md-3 col-xs-12 clearfix">
+              <div class="header-ctn">
+                <div>
+                  <a href="#catalogo" data-category="all">
+                    <i class="fa fa-heart-o"></i>
+                    <span>Favoritos</span>
+                    <div class="qty" id="yuyay-wish-qty">0</div>
+                  </a>
+                </div>
+
+                <div class="dropdown">
+                  <a
+                    class="dropdown-toggle"
+                    data-toggle="dropdown"
+                    aria-expanded="true"
+                    style="cursor: pointer;"
+                  >
+                    <i class="fa fa-shopping-cart"></i>
+                    <span>Mi Pedido</span>
+                    <div class="qty" id="yuyay-cart-qty">0</div>
+                  </a>
+                  <div class="cart-dropdown">
+                    <div class="cart-list" id="yuyay-cart-list"></div>
+                    <div class="cart-summary">
+                      <small id="yuyay-cart-count-text">0 diseños seleccionados</small>
+                      <h5 id="yuyay-cart-subtotal">SUBTOTAL: Bs. 0</h5>
+                    </div>
+                    <div class="cart-btns">
+                      <a href="#catalogo" data-category="all">Ver más</a>
+                      <a id="yuyay-cart-wa-btn" href="#" target="_blank" rel="noopener">
+                        Pedir <i class="fa fa-whatsapp"></i>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="menu-toggle">
+                  <a href="#" id="yuyay-menu-toggle">
+                    <i class="fa fa-bars"></i>
+                    <span>Menú</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+            <!-- /Favoritos y Carrito -->
+          </div>
+        </div>
+      </div>
+      <!-- /Encabezado principal -->
+    </header>
+    <!-- /HEADER -->
+
+    <!-- NAVEGACIÓN PRINCIPAL (limpia, sin repetir categorías) -->
+    <nav id="navigation">
+      <div class="container">
+        <div id="responsive-nav">
+          <ul class="main-nav nav navbar-nav" id="yuyay-main-nav">
+            <li class="active"><a href="#catalogo" data-category="all">Catálogo</a></li>
+            <li><a href="#" data-open-custom="all">Personalizar tarjeta</a></li>
+            <li><a href="#" data-open-manage="quotes">Cotizaciones</a></li>
+            <li><a href="#footer">Contacto</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+    <!-- /NAVEGACIÓN -->
+
+    <!-- HERO / PRESENTACIÓN -->
+    <section class="yuyay-hero">
+      <div class="container">
+        <span class="yuyay-color-note">
+          <i class="fa fa-star"></i> Edición Navidad · Momentos que cobran vida
+        </span>
+        <h1>Tarjetas Electrónicas, Invitaciones y Catálogos Digitales</h1>
+        <p>
+          Elige tu categoría favorita o solicita mejoras personalizadas según tu evento. Cada diseño especial se cotiza a medida desde el panel de administrador.
+        </p>
+        <div class="yuyay-hero-actions">
+          <a href="#catalogo" class="primary-btn" data-category="all" style="background:var(--yuyay-accent); color:#fff;">
+            Explorar categorías <i class="fa fa-arrow-down"></i>
+          </a>
+          <button type="button" class="yuyay-btn-outline-light" data-open-custom="all">
+            <i class="fa fa-magic"></i> Pedir diseño personalizado
+          </button>
+        </div>
+      </div>
+    </section>
+    <!-- /HERO -->
+
+    <!-- CATÁLOGO PRINCIPAL CON LISTA DE CATEGORÍAS VERDE OSCURA -->
+    <div class="section" id="catalogo">
+      <div class="container">
+        <div class="row">
+          <!-- Sidebar verde oscuro: único menú principal de categorías -->
+          <div class="col-md-3 col-xs-12">
+            <div class="yuyay-cat-panel" id="yuyay-cat-sidebar"></div>
+          </div>
+
+          <!-- Área principal de productos y solicitud personalizada -->
+          <div class="col-md-9 col-xs-12">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-bottom:14px;">
+              <div class="section-title" style="margin:0;">
+                <h3 class="title" id="yuyay-catalog-title">Todos los Diseños y Catálogos</h3>
+              </div>
+              <button type="button" class="yuyay-manage-btn" data-open-manage="category">
+                <i class="fa fa-plus-circle"></i> Aumentar categoría / diseño
+              </button>
+            </div>
+
+            <!-- Banner dinámico para pedir mejoras / diseño personalizado en la categoría -->
+            <div class="yuyay-custom-banner" id="yuyay-custom-banner"></div>
+
+            <div class="row yuyay-products-grid" id="yuyay-products-grid"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- /CATÁLOGO PRINCIPAL -->
+
+    <!-- BOLETÍN -->
+    <div id="newsletter" class="section">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-12">
+            <div class="newsletter">
+              <p>Recibe novedades de <strong>nuevas colecciones Yuyay</strong></p>
+              <form id="yuyay-newsletter-form">
+                <input
+                  class="input"
+                  type="email"
+                  required
+                  placeholder="Introduce tu correo electrónico"
+                />
+                <button type="submit" class="newsletter-btn">
+                  <i class="fa fa-envelope"></i> Suscribirme
+                </button>
+              </form>
+              <ul class="newsletter-follow" id="yuyay-social-links"></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- /BOLETÍN -->
+
+    <!-- FOOTER -->
+    <footer id="footer">
+      <div class="section">
+        <div class="container">
+          <div class="row">
+            <div class="col-md-4 col-xs-12">
+              <div class="footer">
+                <h3 class="footer-title">Sobre Yuyay</h3>
+                <p id="yuyay-footer-desc"></p>
+                <ul class="footer-links" id="yuyay-footer-contact"></ul>
+              </div>
+            </div>
+
+            <div class="col-md-4 col-xs-6">
+              <div class="footer">
+                <h3 class="footer-title">Categorías</h3>
+                <ul class="footer-links" id="yuyay-footer-categories"></ul>
+              </div>
+            </div>
+
+            <div class="col-md-4 col-xs-6">
+              <div class="footer">
+                <h3 class="footer-title">Administración</h3>
+                <ul class="footer-links">
+                  <li><a href="#" data-open-manage="quotes">Ver cotizaciones personalizadas</a></li>
+                  <li><a href="#" data-open-manage="category">Agregar nueva categoría</a></li>
+                  <li><a href="#" data-open-manage="product">Agregar nuevo diseño</a></li>
+                  <li><a href="#" data-open-manage="colors">Cambiar colores de temporada</a></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="bottom-footer" class="section">
+        <div class="container">
+          <div class="row">
+            <div class="col-md-12 text-center">
+              <span class="copyright">
+                &copy; <span id="yuyay-footer-copy">Yuyay</span> — Momentos que cobran vida.
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+    <!-- /FOOTER -->
+
+    <!-- MODAL: DETALLE DE PRODUCTO -->
+    <div class="modal fade" id="yuyay-product-modal" tabindex="-1" role="dialog" aria-hidden="true">
+      <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+          <div class="modal-header">
+            <button type="button" class="close" data-dismiss="modal" aria-label="Cerrar">
+              <span aria-hidden="true">&times;</span>
+            </button>
+            <h4 class="modal-title">Detalle del diseño</h4>
+          </div>
+          <div class="modal-body" id="yuyay-product-modal-body"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL: SOLICITAR DISEÑO PERSONALIZADO / MEJORAS (VISTA EN VIVO + FORMULARIO) -->
+    <div class="modal fade" id="yuyay-custom-modal" tabindex="-1" role="dialog" aria-hidden="true">
+      <div class="modal-dialog modal-lg yuyay-custom-modal-dialog" role="document">
+        <div class="modal-content">
+          <div class="modal-header" style="background:var(--yuyay-primary-dark); color:#fff;">
+            <button type="button" class="close" data-dismiss="modal" aria-label="Cerrar" style="color:#fff; opacity:0.9;">
+              <span aria-hidden="true">&times;</span>
+            </button>
+            <h4 class="modal-title" style="color:#fff;">
+              <i class="fa fa-magic" style="color:var(--yuyay-accent);"></i> Personaliza tu tarjeta y pide mejoras en vivo
+            </h4>
+          </div>
+          <div class="modal-body">
+            <div class="row">
+              <!-- COLUMNA IZQUIERDA: Vista previa dinámica de la tarjeta -->
+              <div class="col-md-5 col-xs-12" style="margin-bottom:20px;">
+                <div class="yuyay-live-preview-wrap">
+                  <p style="font-size:12px; font-weight:700; color:var(--yuyay-primary-dark); margin-bottom:8px; text-transform:uppercase; letter-spacing:0.6px;">
+                    <i class="fa fa-eye"></i> Vista previa en vivo
+                  </p>
+                  <div class="yuyay-live-card" id="yuyay-live-card">
+                    <div>
+                      <div class="yuyay-live-card-tag" id="yuyay-live-tag">TARJETAS NAVIDEÑAS</div>
+                      <img
+                        id="yuyay-live-thumb"
+                        class="yuyay-live-card-thumb"
+                        src="img/yuyay/nav-dorada.svg"
+                        alt="Vista previa de diseño"
+                      />
+                      <h3 class="yuyay-live-card-title" id="yuyay-live-title">¡Feliz Navidad y Próspero Año Nuevo!</h3>
+                      <p class="yuyay-live-card-message" id="yuyay-live-message">Que esta Navidad llene tu hogar de paz, amor y momentos que cobran vida.</p>
+                      <div class="yuyay-live-card-meta" id="yuyay-live-meta"></div>
+                      <div class="yuyay-live-card-sender" id="yuyay-live-sender">— Con cariño, Familia / Empresa</div>
+                    </div>
+
+                    <div>
+                      <div class="yuyay-live-chips" id="yuyay-live-chips"></div>
+                      <div class="yuyay-live-brand-footer">YUYAY · Momentos que cobran vida</div>
+                    </div>
+                  </div>
+                  <p class="text-muted" style="font-size:11px; margin-top:8px;">
+                    * Esta vista previa se actualiza al instante mientras rellenas los espacios y eliges tus mejoras. El resultado final se diseña a medida.
+                  </p>
+                </div>
+              </div>
+
+              <!-- COLUMNA DERECHA: Formulario dinámico de campos y mejoras -->
+              <div class="col-md-7 col-xs-12">
+                <form id="yuyay-custom-request-form">
+                  <div class="row">
+                    <div class="col-sm-6">
+                      <div class="form-group">
+                        <label for="yuyay-req-category">Categoría *</label>
+                        <select class="form-control" id="yuyay-req-category" required></select>
+                      </div>
+                    </div>
+                    <div class="col-sm-6">
+                      <div class="form-group">
+                        <label for="yuyay-req-base-product">Diseño base (opcional)</label>
+                        <input
+                          type="text"
+                          class="form-control"
+                          id="yuyay-req-base-product"
+                          placeholder="Ej: Tarjeta Navideña Clásica Dorada"
+                        />
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="form-group">
+                    <label>Estilo visual de la tarjeta (vista previa)</label>
+                    <div class="yuyay-style-swatches" id="yuyay-style-swatches">
+                      <button type="button" class="yuyay-swatch-btn active" data-card-style="verde" style="background:#0e4d3a;">Verde Navidad</button>
+                      <button type="button" class="yuyay-swatch-btn" data-card-style="rojo" style="background:#8f1d24;">Rojo Festivo</button>
+                      <button type="button" class="yuyay-swatch-btn" data-card-style="dorado" style="background:#8f6b1e;">Dorado Elegante</button>
+                      <button type="button" class="yuyay-swatch-btn" data-card-style="oscuro" style="background:#1c313a;">Noche Elegante</button>
+                    </div>
+                  </div>
+
+                  <div class="row">
+                    <div class="col-sm-6">
+                      <div class="form-group">
+                        <label for="yuyay-req-card-title">Título en la tarjeta</label>
+                        <input
+                          type="text"
+                          class="form-control"
+                          id="yuyay-req-card-title"
+                          placeholder="Ej: ¡Feliz Navidad y Próspero Año Nuevo!"
+                        />
+                      </div>
+                    </div>
+                    <div class="col-sm-6">
+                      <div class="form-group">
+                        <label for="yuyay-req-card-sender">Firma / Remitente</label>
+                        <input
+                          type="text"
+                          class="form-control"
+                          id="yuyay-req-card-sender"
+                          placeholder="Ej: Familia Pérez / Tu Empresa"
+                        />
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="yuyay-req-card-message">Mensaje o dedicatoria para la tarjeta</label>
+                    <textarea
+                      class="form-control"
+                      id="yuyay-req-card-message"
+                      rows="2"
+                      placeholder="Escribe el texto que quieres ver en tu tarjeta o invitación..."
+                    ></textarea>
+                  </div>
+
+                  <div class="form-group">
+                    <label>Mejoras adicionales que deseas pedir (se cotizan aparte):</label>
+                    <div class="yuyay-upgrades-grid" id="yuyay-upgrades-grid"></div>
+                  </div>
+
+                  <div class="row">
+                    <div class="col-sm-4">
+                      <div class="form-group">
+                        <label for="yuyay-req-name">Tu nombre *</label>
+                        <input type="text" class="form-control" id="yuyay-req-name" required placeholder="Nombre completo" />
+                      </div>
+                    </div>
+                    <div class="col-sm-4">
+                      <div class="form-group">
+                        <label for="yuyay-req-phone">WhatsApp / Teléfono *</label>
+                        <input type="text" class="form-control" id="yuyay-req-phone" required placeholder="Ej: 59170000000" />
+                      </div>
+                    </div>
+                    <div class="col-sm-4">
+                      <div class="form-group">
+                        <label for="yuyay-req-date">Fecha del evento</label>
+                        <input type="date" class="form-control" id="yuyay-req-date" />
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="yuyay-req-details">Notas extra o indicaciones *</label>
+                    <textarea
+                      class="form-control"
+                      id="yuyay-req-details"
+                      rows="2"
+                      required
+                      placeholder="Ej: Agregar nuestro logo arriba, incluir ubicación y canción navideña..."
+                    ></textarea>
+                  </div>
+
+                  <button type="submit" class="primary-btn">
+                    <i class="fa fa-paper-plane"></i> Enviar solicitud para cotizar
+                  </button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL: PANEL ADMINISTRADOR Y GESTIÓN DE CATÁLOGO -->
+    <div class="modal fade" id="yuyay-manage-modal" tabindex="-1" role="dialog" aria-hidden="true">
+      <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+          <div class="modal-header">
+            <button type="button" class="close" data-dismiss="modal" aria-label="Cerrar">
+              <span aria-hidden="true">&times;</span>
+            </button>
+            <h4 class="modal-title"><i class="fa fa-sliders"></i> Panel Administrador — Yuyay</h4>
+          </div>
+          <div class="modal-body">
+            <ul class="nav nav-tabs yuyay-admin-tabs" role="tablist">
+              <li role="presentation" class="active">
+                <a href="#tab-quotes" role="tab" data-toggle="tab">
+                  Cotizaciones (<span id="yuyay-admin-quotes-count">0</span>)
+                </a>
+              </li>
+              <li role="presentation">
+                <a href="#tab-add-category" role="tab" data-toggle="tab">Nueva Categoría</a>
+              </li>
+              <li role="presentation">
+                <a href="#tab-add-product" role="tab" data-toggle="tab">Nuevo Diseño</a>
+              </li>
+              <li role="presentation">
+                <a href="#tab-colors-export" role="tab" data-toggle="tab">Colores y Exportar</a>
+              </li>
+            </ul>
+
+            <div class="tab-content">
+              <!-- TAB 0: Cotizaciones personalizadas -->
+              <div role="tabpanel" class="tab-pane active" id="tab-quotes">
+                <p class="text-muted" style="font-size:13px; margin-bottom:12px;">
+                  Aquí llegan las solicitudes de mejoras y diseños personalizados para que puedas asignar una <strong>cotización diferente</strong> a cada cliente y responderle por WhatsApp.
+                </p>
+                <div id="yuyay-quotes-list"></div>
+              </div>
+
+              <!-- TAB 1: Nueva Categoría -->
+              <div role="tabpanel" class="tab-pane" id="tab-add-category">
+                <form id="yuyay-add-category-form">
+                  <div class="form-group">
+                    <label for="yuyay-cat-name">Nombre de la categoría *</label>
+                    <input
+                      type="text"
+                      class="form-control"
+                      id="yuyay-cat-name"
+                      required
+                      placeholder="Ej: Aniversarios, Baby Shower, Año Nuevo..."
+                    />
+                  </div>
+                  <div class="form-group">
+                    <label for="yuyay-cat-short">Nombre corto (para botones)</label>
+                    <input
+                      type="text"
+                      class="form-control"
+                      id="yuyay-cat-short"
+                      placeholder="Ej: Aniversarios"
+                    />
+                  </div>
+                  <div class="form-group">
+                    <label for="yuyay-cat-icon">Icono</label>
+                    <select class="form-control" id="yuyay-cat-icon">
+                      <option value="fa-envelope-open-o">Sobre / Invitación</option>
+                      <option value="fa-snowflake-o">Navidad / Festivo</option>
+                      <option value="fa-heart-o">Boda / Especial</option>
+                      <option value="fa-star-o">XV Años / Destacado</option>
+                      <option value="fa-birthday-cake">Cumpleaños</option>
+                      <option value="fa-graduation-cap">Graduación</option>
+                      <option value="fa-briefcase">Eventos empresariales</option>
+                      <option value="fa-book">Catálogo</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="yuyay-cat-desc">Descripción</label>
+                    <textarea
+                      class="form-control"
+                      id="yuyay-cat-desc"
+                      rows="2"
+                      placeholder="Breve descripción de esta categoría..."
+                    ></textarea>
+                  </div>
+                  <button type="submit" class="primary-btn">
+                    <i class="fa fa-plus"></i> Agregar Categoría
+                  </button>
+                </form>
+              </div>
+
+              <!-- TAB 2: Nuevo Diseño -->
+              <div role="tabpanel" class="tab-pane" id="tab-add-product">
+                <form id="yuyay-add-product-form">
+                  <div class="form-group">
+                    <label for="yuyay-prod-name">Nombre del diseño *</label>
+                    <input
+                      type="text"
+                      class="form-control"
+                      id="yuyay-prod-name"
+                      required
+                      placeholder="Ej: Invitación Esmeralda Dorada"
+                    />
+                  </div>
+                  <div class="row">
+                    <div class="col-xs-6">
+                      <div class="form-group">
+                        <label for="yuyay-prod-category">Categoría *</label>
+                        <select class="form-control" id="yuyay-prod-category"></select>
+                      </div>
+                    </div>
+                    <div class="col-xs-6">
+                      <div class="form-group">
+                        <label for="yuyay-prod-price">Precio base *</label>
+                        <input
+                          type="number"
+                          step="0.01"
+                          min="0"
+                          class="form-control"
+                          id="yuyay-prod-price"
+                          required
+                          placeholder="Ej: 75"
+                        />
+                      </div>
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <label for="yuyay-prod-format">Formato de entrega</label>
+                    <input
+                      type="text"
+                      class="form-control"
+                      id="yuyay-prod-format"
+                      placeholder="Ej: Imagen HD + PDF + Enlace web"
+                    />
+                  </div>
+                  <div class="form-group">
+                    <label for="yuyay-prod-image">Ruta o URL de imagen (opcional)</label>
+                    <input
+                      type="text"
+                      class="form-control"
+                      id="yuyay-prod-image"
+                      placeholder="Ej: img/yuyay/mi-diseno.png"
+                    />
+                  </div>
+                  <div class="form-group">
+                    <label for="yuyay-prod-desc">Descripción</label>
+                    <textarea
+                      class="form-control"
+                      id="yuyay-prod-desc"
+                      rows="2"
+                      placeholder="Qué incluye este diseño..."
+                    ></textarea>
+                  </div>
+                  <button type="submit" class="primary-btn">
+                    <i class="fa fa-plus"></i> Agregar Diseño
+                  </button>
+                </form>
+              </div>
+
+              <!-- TAB 3: Colores y Exportar -->
+              <div role="tabpanel" class="tab-pane" id="tab-colors-export">
+                <p class="text-muted" style="font-size: 13px;">
+                  Colores actuales basados en el logo navideño de <strong>Yuyay</strong>. Puedes cambiarlos cuando termine la temporada.
+                </p>
+                <div class="yuyay-color-row">
+                  <input type="color" id="yuyay-color-primary" value="#0E4D3A" />
+                  <span><strong>Color Principal</strong> (verde esmeralda)</span>
+                </div>
+                <div class="yuyay-color-row">
+                  <input type="color" id="yuyay-color-primary-dark" value="#093326" />
+                  <span><strong>Principal Oscuro</strong> (hover y contrastes)</span>
+                </div>
+                <div class="yuyay-color-row">
+                  <input type="color" id="yuyay-color-accent" value="#C99A2E" />
+                  <span><strong>Color de Acento</strong> (dorado metálico)</span>
+                </div>
+                <div class="yuyay-color-row">
+                  <input type="color" id="yuyay-color-nav" value="#0E2B22" />
+                  <span><strong>Barra de Navegación</strong></span>
+                </div>
+                <div class="yuyay-color-row">
+                  <input type="color" id="yuyay-color-footer" value="#0B241D" />
+                  <span><strong>Fondo del Pie de Página</strong></span>
+                </div>
+
+                <hr />
+                <div style="display:flex; flex-wrap:wrap; gap:8px;">
+                  <button type="button" class="primary-btn" id="yuyay-apply-colors">
+                    <i class="fa fa-check"></i> Aplicar colores
+                  </button>
+                  <button type="button" class="btn btn-default" style="border-radius:40px; padding:10px 18px;" id="yuyay-export-config">
+                    <i class="fa fa-download"></i> Descargar catalog-data.js
+                  </button>
+                  <button type="button" class="btn btn-link text-danger" id="yuyay-reset-config">
+                    Restablecer
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/jquery.min.js"></script>
+    <script src="js/bootstrap.min.js"></script>
+    <script src="js/catalog-data.js"></script>
+    <script src="js/yuyay-catalog.js"></script>
+  </body>
+</html>

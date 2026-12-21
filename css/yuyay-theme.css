@@ -1,0 +1,830 @@
+/* =====================================================================
+   TEMA YUYAY NAVIDAD - COLORES CONFIGURABLES DESDE js/catalog-data.js
+   ===================================================================== */
+:root {
+  --yuyay-primary: #0e4d3a;
+  --yuyay-primary-dark: #093326;
+  --yuyay-accent: #c99a2e;
+  --yuyay-holiday-red: #b81d24;
+  --yuyay-header-bg: #ffffff;
+  --yuyay-top-header-bg: #0b241d;
+  --yuyay-nav-bg: #0e2b22;
+  --yuyay-nav-text: #ffffff;
+  --yuyay-footer-bg: #0b241d;
+  --yuyay-surface: #f4f7f5;
+  --yuyay-border: #dbe3df;
+  --yuyay-text: #1c2924;
+  --yuyay-muted: #5f726a;
+}
+
+body {
+  color: var(--yuyay-text);
+  background-color: #ffffff;
+}
+
+/* Override de colores base de la plantilla Electro */
+a:hover,
+a:focus,
+.header-links li a:hover,
+.section-tab-nav li.active a,
+.section-tab-nav li a:hover,
+.product .product-body .product-name > a:hover,
+.product .product-body .product-name > a:focus,
+.product .product-body .product-price,
+.footer-links li a:hover {
+  color: var(--yuyay-primary);
+}
+
+.header-links li i,
+.footer-links li i {
+  color: var(--yuyay-accent);
+}
+
+.main-nav > li > a:after,
+.section-tab-nav li > a:after {
+  background-color: var(--yuyay-accent);
+}
+
+#top-header {
+  background-color: var(--yuyay-top-header-bg);
+}
+
+/* Header blanco limpio para integrar el logo navideño Yuyay */
+#header {
+  background-color: var(--yuyay-header-bg);
+  border-bottom: 1px solid var(--yuyay-border);
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+
+#header .header-ctn > div > a,
+#header .header-ctn > div > a span,
+#header .header-ctn > div > a i {
+  color: var(--yuyay-primary-dark);
+}
+
+#header .header-ctn > div > a:hover,
+#header .header-ctn > div > a:hover i {
+  color: var(--yuyay-accent);
+}
+
+#header .header-search form .input-select,
+#header .header-search form .input {
+  border: 1px solid var(--yuyay-border);
+  background: #f9fbfa;
+}
+
+/* Navegación verde oscura estilo la lista de categorías de Yuyay */
+#navigation {
+  background: var(--yuyay-nav-bg);
+  border-top: 2px solid var(--yuyay-accent);
+  border-bottom: 3px solid var(--yuyay-primary-dark);
+}
+
+.main-nav > li > a {
+  color: var(--yuyay-nav-text);
+  cursor: pointer;
+  font-weight: 600;
+  padding-top: 16px;
+  padding-bottom: 16px;
+}
+
+.main-nav > li > a:hover,
+.main-nav > li > a:focus,
+.main-nav > li.active > a {
+  color: var(--yuyay-accent);
+}
+
+.primary-btn,
+.header-search form .search-btn,
+.newsletter form .newsletter-btn,
+.header-ctn > div > a > .qty,
+.product .add-to-cart .add-to-cart-btn,
+.cart-dropdown .cart-btns > a:first-child {
+  background-color: var(--yuyay-primary);
+  color: #fff;
+}
+
+.primary-btn:hover,
+.header-search form .search-btn:hover,
+.newsletter form .newsletter-btn:hover,
+.product .add-to-cart .add-to-cart-btn:hover,
+.cart-dropdown .cart-btns > a:first-child:hover {
+  background-color: var(--yuyay-primary-dark);
+  color: #fff;
+}
+
+.cart-dropdown .cart-btns > a:last-child {
+  background-color: var(--yuyay-accent);
+  color: #fff;
+}
+
+.cart-dropdown .cart-btns > a:last-child:hover {
+  opacity: 0.92;
+  color: #fff;
+}
+
+.product .add-to-cart .add-to-cart-btn {
+  border-color: var(--yuyay-primary);
+}
+
+.product .add-to-cart .add-to-cart-btn:hover {
+  color: var(--yuyay-primary);
+  background-color: #fff;
+}
+
+.product .product-img .product-label > span.sale {
+  background-color: #fff;
+  border-color: var(--yuyay-holiday-red);
+  color: var(--yuyay-holiday-red);
+}
+
+.product .product-img .product-label > span.new {
+  background-color: var(--yuyay-accent);
+  border-color: var(--yuyay-accent);
+  color: #fff;
+}
+
+.product .product-body .product-rating > i.fa-star {
+  color: var(--yuyay-accent);
+}
+
+.product:hover {
+  box-shadow: 0 8px 24px rgba(11, 36, 29, 0.14);
+  border-color: var(--yuyay-primary);
+}
+
+.shop:before {
+  background: var(--yuyay-primary-dark);
+  opacity: 0.86;
+}
+
+.shop:after {
+  background: var(--yuyay-primary);
+  opacity: 0.72;
+}
+
+#footer {
+  background: var(--yuyay-footer-bg);
+}
+
+#bottom-footer {
+  background: #071914;
+}
+
+/* Logo navideño real de Yuyay */
+.yuyay-logo-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+
+.yuyay-logo-img {
+  max-height: 76px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+}
+
+/* Botón flotante WhatsApp */
+.btn-whatsapp-yuyay {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: #25d366;
+  color: #fff !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30px;
+  box-shadow: 0 6px 20px rgba(37, 211, 102, 0.42);
+  z-index: 999;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-whatsapp-yuyay:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(37, 211, 102, 0.52);
+}
+
+/* Hero navideño Yuyay */
+.yuyay-hero {
+  background: linear-gradient(125deg, #0b241d 0%, var(--yuyay-primary) 72%, #185e47 100%);
+  color: #fff;
+  padding: 40px 0;
+  margin-bottom: 10px;
+  position: relative;
+}
+
+.yuyay-hero h1 {
+  color: #fff;
+  font-size: 32px;
+  margin-bottom: 10px;
+}
+
+.yuyay-hero p {
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 15px;
+  max-width: 660px;
+  margin-bottom: 22px;
+}
+
+.yuyay-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.yuyay-btn-outline-light {
+  display: inline-block;
+  padding: 12px 24px;
+  border-radius: 40px;
+  border: 2px solid var(--yuyay-accent);
+  color: #fff;
+  font-weight: 700;
+  font-size: 13px;
+  text-transform: uppercase;
+  background: rgba(201, 154, 46, 0.14);
+  transition: 0.2s ease;
+  cursor: pointer;
+}
+
+.yuyay-btn-outline-light:hover {
+  background: var(--yuyay-accent);
+  color: #fff;
+  border-color: var(--yuyay-accent);
+}
+
+.yuyay-color-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: #f6df98;
+  background: rgba(201, 154, 46, 0.2);
+  border: 1px solid rgba(201, 154, 46, 0.45);
+  padding: 4px 12px;
+  border-radius: 20px;
+  margin-bottom: 12px;
+}
+
+/* Lista visual de categorías (estilo oscuro verde como la captura) */
+.yuyay-cat-panel {
+  background: #0e211b;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid #1b3b30;
+  margin-bottom: 26px;
+}
+
+.yuyay-cat-panel-title {
+  padding: 14px 18px;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  color: var(--yuyay-accent);
+  font-weight: 700;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.yuyay-cat-list-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 500;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+
+.yuyay-cat-list-item:last-child {
+  border-bottom: none;
+}
+
+.yuyay-cat-list-item:hover {
+  background: rgba(201, 154, 46, 0.14);
+  color: #f3d27a;
+}
+
+.yuyay-cat-list-item.active {
+  background: var(--yuyay-primary);
+  color: #f6df98;
+  font-weight: 700;
+}
+
+.yuyay-cat-list-item .badge-count {
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+  border-radius: 12px;
+  padding: 2px 9px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* Banner de solicitud de diseño personalizado / mejoras dentro de la categoría */
+.yuyay-custom-banner {
+  background: linear-gradient(135deg, #f4f7f5 0%, #fffaf0 100%);
+  border: 1.5px dashed var(--yuyay-accent);
+  border-radius: 12px;
+  padding: 18px 22px;
+  margin-bottom: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.yuyay-custom-banner h4 {
+  margin: 0 0 4px;
+  color: var(--yuyay-primary-dark);
+  font-size: 16px;
+}
+
+.yuyay-custom-banner p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--yuyay-muted);
+}
+
+/* Barra de filtros por categoría */
+.yuyay-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.yuyay-filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.yuyay-pill {
+  padding: 7px 14px;
+  border-radius: 30px;
+  border: 1px solid var(--yuyay-border);
+  background: #fff;
+  color: var(--yuyay-text);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.yuyay-pill:hover {
+  border-color: var(--yuyay-primary);
+  color: var(--yuyay-primary);
+}
+
+.yuyay-pill.active {
+  background: var(--yuyay-primary);
+  border-color: var(--yuyay-primary);
+  color: #fff;
+}
+
+.yuyay-manage-btn {
+  padding: 8px 16px;
+  border-radius: 30px;
+  border: 1px dashed var(--yuyay-accent);
+  background: #fffaf0;
+  color: #7c5f0b;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.yuyay-manage-btn:hover {
+  background: var(--yuyay-accent);
+  border-style: solid;
+  color: #fff;
+}
+
+/* Cuadrícula de productos */
+.yuyay-products-grid .product {
+  margin-bottom: 28px;
+  background: #fff;
+  border: 1px solid var(--yuyay-border);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 2px 10px rgba(11, 36, 29, 0.05);
+  transition: 0.2s ease;
+}
+
+.yuyay-products-grid .product .product-img {
+  padding: 12px;
+  background: var(--yuyay-surface);
+  height: 205px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.yuyay-products-grid .product .product-img img {
+  max-height: 100%;
+  max-width: 100%;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.yuyay-products-grid .product .product-body {
+  padding: 16px 15px 14px;
+  min-height: 164px;
+}
+
+.yuyay-products-grid .product .add-to-cart {
+  position: static;
+  transform: none;
+  opacity: 1;
+  padding: 12px 15px 16px;
+  background: #fff;
+}
+
+.yuyay-products-grid .product .product-btns {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+.yuyay-products-grid .product .product-btns > button.active-wish {
+  color: var(--yuyay-holiday-red);
+}
+
+/* Tarjetas de categoría */
+.shop {
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.shop .shop-img img {
+  height: 205px;
+  object-fit: cover;
+}
+
+/* Checkboxes de mejoras personalizadas */
+.yuyay-upgrades-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.yuyay-upgrade-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  background: var(--yuyay-surface);
+  border: 1px solid var(--yuyay-border);
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  margin: 0;
+}
+
+.yuyay-upgrade-item:hover {
+  border-color: var(--yuyay-primary);
+}
+
+.yuyay-upgrade-item input[type="checkbox"] {
+  margin-top: 3px;
+}
+
+/* Tarjetas de cotización en el administrador */
+.yuyay-quote-card {
+  border: 1px solid var(--yuyay-border);
+  border-left: 4px solid var(--yuyay-accent);
+  border-radius: 8px;
+  padding: 12px 14px;
+  margin-bottom: 12px;
+  background: #fff;
+}
+
+.yuyay-quote-card.quoted {
+  border-left-color: var(--yuyay-primary);
+}
+
+.yuyay-quote-card.approved {
+  border-left-color: #25a244;
+}
+
+.yuyay-quote-meta {
+  font-size: 12px;
+  color: var(--yuyay-muted);
+  margin-bottom: 6px;
+}
+
+.yuyay-status-badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: 12px;
+  text-transform: uppercase;
+}
+
+.yuyay-status-badge.pendiente {
+  background: #fff3cd;
+  color: #856404;
+}
+
+.yuyay-status-badge.cotizado {
+  background: #e2f1ec;
+  color: var(--yuyay-primary);
+}
+
+.yuyay-status-badge.aprobado {
+  background: #d4edda;
+  color: #155724;
+}
+
+/* Estado vacío */
+.yuyay-empty {
+  text-align: center;
+  padding: 40px 20px;
+  background: var(--yuyay-surface);
+  border: 1px dashed var(--yuyay-border);
+  border-radius: 10px;
+  margin-bottom: 26px;
+}
+
+.yuyay-empty i {
+  font-size: 38px;
+  color: var(--yuyay-muted);
+  margin-bottom: 12px;
+}
+
+/* Modales */
+.yuyay-custom-modal-dialog {
+  width: 94%;
+  max-width: 1120px;
+}
+
+.yuyay-live-preview-wrap {
+  position: sticky;
+  top: 10px;
+}
+
+.yuyay-live-card {
+  position: relative;
+  border-radius: 16px;
+  padding: 26px 22px;
+  min-height: 410px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: center;
+  color: #fff;
+  background: linear-gradient(145deg, #0b2e24 0%, #165441 100%);
+  box-shadow: 0 12px 30px rgba(11, 36, 29, 0.25);
+  border: 2px solid #c99a2e;
+  overflow: hidden;
+  transition: background 0.25s ease, border-color 0.25s ease;
+}
+
+.yuyay-live-card::before {
+  content: "";
+  position: absolute;
+  inset: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 10px;
+  pointer-events: none;
+}
+
+.yuyay-live-card.style-rojo {
+  background: linear-gradient(145deg, #5c1218 0%, #9b1d26 100%);
+  border-color: #f0cf78;
+}
+
+.yuyay-live-card.style-dorado {
+  background: linear-gradient(145deg, #3c2f14 0%, #8f6b1e 100%);
+  border-color: #f6e1a4;
+}
+
+.yuyay-live-card.style-oscuro {
+  background: linear-gradient(145deg, #0d161b 0%, #1c313a 100%);
+  border-color: #d4a43c;
+}
+
+.yuyay-live-card-tag {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2.2px;
+  text-transform: uppercase;
+  color: #f3d27a;
+  margin-bottom: 10px;
+  position: relative;
+  z-index: 1;
+}
+
+.yuyay-live-card-thumb {
+  width: 100%;
+  max-height: 118px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  margin: 0 auto 12px;
+  position: relative;
+  z-index: 1;
+}
+
+.yuyay-live-card-title {
+  color: #fff;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.25;
+  margin: 4px 0 10px;
+  position: relative;
+  z-index: 1;
+}
+
+.yuyay-live-card-message {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 13px;
+  line-height: 1.5;
+  margin: 0 0 12px;
+  position: relative;
+  z-index: 1;
+  white-space: pre-line;
+}
+
+.yuyay-live-card-meta {
+  font-size: 12px;
+  color: #f6df98;
+  font-weight: 600;
+  position: relative;
+  z-index: 1;
+  margin-bottom: 8px;
+}
+
+.yuyay-live-card-sender {
+  font-size: 13px;
+  font-style: italic;
+  color: rgba(255, 255, 255, 0.92);
+  position: relative;
+  z-index: 1;
+  margin-top: 4px;
+}
+
+.yuyay-live-chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 5px;
+  margin-top: 12px;
+  position: relative;
+  z-index: 1;
+}
+
+.yuyay-live-chip {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(243, 210, 122, 0.55);
+  color: #fff;
+}
+
+.yuyay-live-brand-footer {
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(243, 210, 122, 0.8);
+  margin-top: 14px;
+  position: relative;
+  z-index: 1;
+}
+
+.yuyay-style-swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.yuyay-swatch-btn {
+  padding: 5px 12px;
+  border-radius: 20px;
+  border: 2px solid transparent;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.yuyay-swatch-btn.active {
+  border-color: #1c2924;
+  box-shadow: 0 0 0 2px var(--yuyay-accent);
+}
+
+.yuyay-modal-features {
+  margin: 14px 0;
+  padding-left: 0;
+}
+
+.yuyay-modal-features li {
+  padding: 5px 0;
+  font-size: 13px;
+}
+
+.yuyay-modal-features li i {
+  color: var(--yuyay-primary);
+  margin-right: 8px;
+}
+
+.yuyay-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 12px 0;
+}
+
+.yuyay-meta-tag {
+  background: var(--yuyay-surface);
+  border: 1px solid var(--yuyay-border);
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-size: 12px;
+}
+
+.yuyay-admin-tabs {
+  margin-bottom: 16px;
+}
+
+.yuyay-color-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.yuyay-color-row input[type="color"] {
+  width: 44px;
+  height: 36px;
+  padding: 2px;
+  border: 1px solid var(--yuyay-border);
+  border-radius: 6px;
+  background: #fff;
+  cursor: pointer;
+}
+
+/* Carrito dropdown */
+.cart-dropdown .cart-list .product-widget {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-right: 22px;
+  position: relative;
+}
+
+.cart-dropdown .cart-list .product-widget .product-img {
+  position: static;
+  width: 50px;
+  height: 50px;
+  flex-shrink: 0;
+}
+
+.cart-dropdown .cart-list .product-widget .product-body {
+  padding-left: 0;
+  min-height: auto;
+}
+
+.cart-dropdown .cart-list .product-widget .delete {
+  right: 0;
+  top: 0;
+}
+
+@media (max-width: 767px) {
+  .yuyay-hero h1 {
+    font-size: 24px;
+  }
+
+  .yuyay-logo-img {
+    max-height: 60px;
+    margin: 0 auto 10px;
+  }
+
+  .yuyay-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .yuyay-custom-banner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

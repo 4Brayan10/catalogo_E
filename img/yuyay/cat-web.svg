@@ -1,0 +1,18 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="600" height="400">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B2B22"/>
+      <stop offset="100%" stop-color="#1E5242"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="400" fill="url(#bg)"/>
+  <circle cx="520" cy="60" r="110" fill="#E5BE5C" fill-opacity="0.14"/>
+  <circle cx="70" cy="350" r="95" fill="#ffffff" fill-opacity="0.06"/>
+  <rect x="28" y="28" width="544" height="344" rx="18" fill="none" stroke="#E5BE5C" stroke-opacity="0.58" stroke-width="2"/>
+  <rect x="44" y="44" width="512" height="312" rx="12" fill="none" stroke="#ffffff" stroke-opacity="0.15" stroke-width="1"/>
+  <text x="300" y="138" text-anchor="middle" font-family="Montserrat, Arial, sans-serif" font-size="14" font-weight="700" letter-spacing="3" fill="#E5BE5C">INTERACTIVO</text>
+  <line x1="255" y1="156" x2="345" y2="156" stroke="#E5BE5C" stroke-width="2" stroke-opacity="0.75"/>
+  <text x="300" y="212" text-anchor="middle" font-family="Montserrat, Arial, sans-serif" font-size="30" font-weight="700" fill="#ffffff">Catálogo Web</text>
+  <text x="300" y="254" text-anchor="middle" font-family="Montserrat, Arial, sans-serif" font-size="16" font-weight="400" fill="#ffffff" fill-opacity="0.84">Categorías Ampliables · WhatsApp</text>
+  <text x="300" y="324" text-anchor="middle" font-family="Montserrat, Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="4" fill="#E5BE5C" fill-opacity="0.9">YUYAY · MOMENTOS QUE COBRAN VIDA</text>
+</svg>
