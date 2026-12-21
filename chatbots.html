@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Chatbots | Yuyay</title>
+
+    <!-- Fuentes Google: Playfair Display (elegante) + Montserrat (moderna) -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Bootstrap -->
+    <link type="text/css" rel="stylesheet" href="css/bootstrap.min.css" />
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="css/font-awesome.min.css" />
+
+    <!-- Estilos base -->
+    <link type="text/css" rel="stylesheet" href="css/style.css" />
+
+    <!-- Tema personalizable Yuyay -->
+    <link type="text/css" rel="stylesheet" href="css/yuyay-theme.css" />
+  </head>
+  <body>
+    <!-- Botón flotante WhatsApp -->
+    <a
+      id="yuyay-wa-float"
+      class="btn-whatsapp-yuyay"
+      href="#"
+      target="_blank"
+      rel="noopener"
+      title="Contáctanos por WhatsApp"
+    >
+      <i class="fa fa-whatsapp"></i>
+    </a>
+
+    <!-- HEADER -->
+    <header>
+      <!-- Encabezado superior -->
+      <div id="top-header">
+        <div class="container">
+          <ul class="header-links pull-left">
+            <li><a id="yuyay-top-phone" href="#"><i class="fa fa-phone"></i></a></li>
+            <li><a id="yuyay-top-email" href="#"><i class="fa fa-envelope-o"></i></a></li>
+            <li><a id="yuyay-top-location" href="#"><i class="fa fa-map-marker"></i></a></li>
+          </ul>
+        </div>
+      </div>
+      <!-- /Encabezado superior -->
+
+      <!-- Encabezado principal (blanco para resaltar el logo navideño) -->
+      <div id="header">
+        <div class="container">
+          <div class="row" style="display:flex; align-items:center; flex-wrap:wrap;">
+            <!-- Logo Yuyay Navidad -->
+            <div class="col-md-3 col-xs-12">
+              <div class="header-logo">
+                <a href="index.html" class="yuyay-logo-link">
+                  <img
+                    id="yuyay-logo-img"
+                    src="img/yuyay/logo-yuyay-navidad.jpg"
+                    alt="Yuyay - Momentos que cobran vida"
+                  />
+                </a>
+              </div>
+            </div>
+            <!-- /Logo -->
+
+            <!-- Barra de búsqueda -->
+            <div class="col-md-6 col-xs-12">
+              <div class="header-search">
+                <form id="yuyay-search-form" action="index.html">
+                  <select class="input-select" id="yuyay-search-category">
+                    <option value="all">Todas las categorías</option>
+                  </select>
+                  <input
+                    class="input"
+                    id="yuyay-search-input"
+                    placeholder="Buscar tarjetas, bodas, XV años, catálogos..."
+                  />
+                  <button type="submit" class="search-btn">Buscar</button>
+                </form>
+              </div>
+            </div>
+            <!-- /Barra de búsqueda -->
+
+            <!-- Favoritos -->
+            <div class="col-md-3 col-xs-12 clearfix">
+              <div class="header-ctn">
+                <div>
+                  <a href="index.html#catalogo">
+                    <i class="fa fa-heart-o"></i>
+                    <span>Favoritos</span>
+                    <div class="qty" id="yuyay-wish-qty">0</div>
+                  </a>
+                </div>
+                <div class="menu-toggle">
+                  <a href="#" id="yuyay-menu-toggle">
+                    <i class="fa fa-bars"></i>
+                    <span>Menú</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+            <!-- /Favoritos -->
+          </div>
+        </div>
+      </div>
+      <!-- /Encabezado principal -->
+    </header>
+    <!-- /HEADER -->
+
+    <!-- NAVEGACIÓN PRINCIPAL (solo vista cliente) -->
+    <nav id="navigation">
+      <div class="container">
+        <div id="responsive-nav">
+          <ul class="main-nav nav navbar-nav" id="yuyay-main-nav">
+            <li><a href="index.html#catalogo">Catálogo de tarjetas electrónicas e invitaciones</a></li>
+            <li class="active"><a href="chatbots.html">Chatbots</a></li>
+            <li><a href="#footer">Contacto</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+    <!-- /NAVEGACIÓN -->
+
+    <!-- HERO / PRESENTACIÓN -->
+    <section class="yuyay-hero">
+      <div class="container">
+        <span class="yuyay-color-note">
+          <i class="fa fa-bolt"></i> Tecnología · Implementación Digital
+        </span>
+        <h1>Chatbots Inteligentes</h1>
+        <p>
+          Muy pronto podrás explorar nuestras soluciones de chatbots automatizados para atención al cliente y pedidos por WhatsApp.
+        </p>
+        <div class="yuyay-hero-perks">
+          <span><i class="fa fa-check-circle"></i> 100% Personalizable</span>
+          <span><i class="fa fa-whatsapp"></i> Atención directa por WhatsApp</span>
+          <span><i class="fa fa-bolt"></i> Respuestas automáticas</span>
+        </div>
+      </div>
+    </section>
+    <!-- /HERO -->
+
+    <!-- CATÁLOGO CHATBOTS: PRÓXIMAMENTE -->
+    <div class="section" id="catalogo">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-12 text-center" style="padding: 50px 15px;">
+            <div style="max-width: 580px; margin: 0 auto; background: #fff; border: 1px solid #e1e8e4; border-radius: 14px; padding: 48px 28px; box-shadow: 0 8px 24px rgba(11, 45, 34, 0.06);">
+              <i class="fa fa-comments" style="font-size: 48px; color: var(--yuyay-accent, #c99a2e); margin-bottom: 16px;"></i>
+              <h2 style="font-size: 32px; font-weight: 700; color: var(--yuyay-primary-dark, #093326); margin: 0 0 12px;">
+                Próximamente
+              </h2>
+              <p class="text-muted" style="font-size: 15px; margin: 0;">
+                Estamos preparando nuestro catálogo de Chatbots para automatizar tus consultas y ventas.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- /CATÁLOGO CHATBOTS -->
+
+    <!-- BOLETÍN -->
+    <div id="newsletter" class="section">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-12">
+            <div class="newsletter">
+              <p>Recibe novedades de <strong>nuevas colecciones Yuyay</strong></p>
+              <form id="yuyay-newsletter-form">
+                <input
+                  class="input"
+                  type="email"
+                  required
+                  placeholder="Introduce tu correo electrónico"
+                />
+                <button type="submit" class="newsletter-btn">
+                  <i class="fa fa-envelope"></i> Suscribirme
+                </button>
+              </form>
+              <ul class="newsletter-follow" id="yuyay-social-links"></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- /BOLETÍN -->
+
+    <!-- FOOTER -->
+    <footer id="footer">
+      <div class="section">
+        <div class="container">
+          <div class="row">
+            <div class="col-md-4 col-xs-12">
+              <div class="footer">
+                <h3 class="footer-title">Sobre Yuyay</h3>
+                <p id="yuyay-footer-desc"></p>
+                <ul class="footer-links" id="yuyay-footer-contact"></ul>
+              </div>
+            </div>
+            <div class="col-md-4 col-xs-6">
+              <div class="footer">
+                <h3 class="footer-title">Categorías</h3>
+                <ul class="footer-links" id="yuyay-footer-categories"></ul>
+              </div>
+            </div>
+            <div class="col-md-4 col-xs-6">
+              <div class="footer">
+                <h3 class="footer-title">Personalización</h3>
+                <ul class="footer-links">
+                  <li><a href="index.html#catalogo">Catálogo de tarjetas electrónicas e invitaciones</a></li>
+                  <li><a href="chatbots.html">Chatbots</a></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div id="bottom-footer" class="section">
+        <div class="container">
+          <div class="row">
+            <div class="col-md-12 text-center">
+              <span class="copyright">
+                © <span id="yuyay-footer-copy">Yuyay</span> — Momentos que cobran vida.
+                <a
+                  href="admin.html"
+                  title="Modo administrador"
+                  style="color:rgba(255,255,255,0.28); margin-left:10px; font-size:12px"
+                >
+                  <i class="fa fa-lock"></i>
+                </a>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+    <!-- /FOOTER -->
+
+    <!-- Scripts -->
+    <script src="js/jquery.min.js"></script>
+    <script src="js/bootstrap.min.js"></script>
+    <script src="js/catalog-data.js"></script>
+    <script src="js/yuyay-catalog.js"></script>
+  </body>
+</html>

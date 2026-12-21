@@ -2,7 +2,6 @@
   "use strict";
 
   var STORAGE_KEY_CUSTOM = "yuyay_custom_data_v1";
-  var STORAGE_KEY_CART = "yuyay_cart_v1";
   var STORAGE_KEY_WISH = "yuyay_wish_v1";
   var STORAGE_KEY_QUOTES = "yuyay_quotes_v1";
 
@@ -18,7 +17,6 @@
     config: loadMergedConfig(),
     activeCategory: "all",
     searchQuery: "",
-    cart: loadJson(STORAGE_KEY_CART, []),
     wishlist: loadJson(STORAGE_KEY_WISH, []),
     quotes: loadJson(STORAGE_KEY_QUOTES, []),
     previewStyle: "verde",
@@ -146,7 +144,6 @@
     setHtml("#yuyay-top-phone", '<i class="fa fa-phone"></i> ' + escapeHtml(b.phoneDisplay || ""));
     setHtml("#yuyay-top-email", '<i class="fa fa-envelope-o"></i> ' + escapeHtml(b.email || ""));
     setHtml("#yuyay-top-location", '<i class="fa fa-map-marker"></i> ' + escapeHtml(b.location || ""));
-    setHtml("#yuyay-top-currency", '<i class="fa fa-tag"></i> ' + escapeHtml(b.currency || ""));
 
     var waFloat = document.getElementById("yuyay-wa-float");
     if (waFloat) {
@@ -267,23 +264,7 @@
   }
 
   function renderCustomRequestBanner() {
-    var catName =
-      state.activeCategory === "all"
-        ? "cualquier categoría"
-        : getCategoryName(state.activeCategory);
-    var html =
-      "<div>" +
-      '<h4><i class="fa fa-magic" style="color:var(--yuyay-accent);"></i> ¿Quieres mejoras o un diseño personalizado en ' +
-      escapeHtml(catName) +
-      "?</h4>" +
-      "<p>Elige las mejoras que necesitas (animación, música, RSVP, mapa, galería, entrega exprés, etc.). Nuestro equipo lo cotizará según tu pedido.</p>" +
-      "</div>" +
-      '<button type="button" class="primary-btn" data-open-custom="' +
-      escapeHtml(state.activeCategory) +
-      '">' +
-      '<i class="fa fa-pencil-square-o"></i> Solicitar mejoras / cotización' +
-      "</button>";
-    setHtml("#yuyay-custom-banner", html);
+    setHtml("#yuyay-custom-banner", "");
   }
 
   function getFilteredProducts() {
@@ -301,7 +282,7 @@
     var items = getFilteredProducts();
     var titleText =
       state.activeCategory === "all"
-        ? "Todos los Diseños y Catálogos"
+        ? "Catálogo de Tarjetas Electrónicas e Invitaciones"
         : getCategoryName(state.activeCategory);
     setText("#yuyay-catalog-title", titleText);
 
@@ -312,13 +293,7 @@
           '<div class="yuyay-empty">' +
           '<i class="fa fa-folder-open-o"></i>' +
           "<h4>Aún no hay diseños en esta búsqueda o categoría</h4>" +
-          "<p>Puedes solicitar un diseño personalizado o agregar nuevos diseños desde <strong>Gestionar Catálogo</strong>.</p>" +
-          '<button type="button" class="primary-btn" data-open-custom="' + escapeHtml(state.activeCategory) + '" style="margin-right:8px;">' +
-          '<i class="fa fa-magic"></i> Pedir diseño personalizado' +
-          "</button>" +
-          '<button type="button" class="btn btn-default" style="border-radius:40px; padding:11px 20px;" data-open-manage="product">' +
-          '<i class="fa fa-plus"></i> Agregar diseño' +
-          "</button>" +
+          "<p>Prueba con otra categoría o limpia el filtro de búsqueda.</p>" +
           "</div>" +
           "</div>"
       );
@@ -328,54 +303,46 @@
     var html = "";
     items.forEach(function (p) {
       var isWish = state.wishlist.indexOf(p.id) !== -1;
-      var stars = "";
-      var rating = Math.max(1, Math.min(5, Number(p.rating) || 5));
-      for (var i = 1; i <= 5; i++) {
-        stars += '<i class="fa ' + (i <= rating ? "fa-star" : "fa-star-o") + '"></i>';
-      }
 
       var labels = "";
-      if (p.sale) labels += '<span class="sale">' + escapeHtml(p.sale) + "</span>";
       if (p.badge) labels += '<span class="new">' + escapeHtml(p.badge) + "</span>";
-
-      var oldPriceHtml =
-        p.oldPrice && Number(p.oldPrice) > Number(p.price)
-          ? ' <del class="product-old-price">' + formatPrice(p.oldPrice) + "</del>"
-          : "";
+      if (p.sale) labels += '<span class="sale">' + escapeHtml(p.sale) + "</span>";
 
       var imgSrc = p.image || getCategoryFallbackImage(p.category);
 
+      var previewPill = p.demoUrl
+        ? '<span class="yuyay-preview-pill is-3d"><i class="fa fa-cube"></i> Vista 3D</span>'
+        : '<span class="yuyay-preview-pill"><i class="fa fa-eye"></i> Vista previa</span>';
+
+      var mediaHtml = p.demoUrl
+        ? '<div class="yuyay-card-frame">' +
+          '<iframe src="' + escapeHtml(p.demoUrl) + '?preview=1" title="' + escapeHtml(p.name) + '" loading="lazy" scrolling="no"></iframe>' +
+          "</div>"
+        : '<img src="' + escapeHtml(imgSrc) + '" alt="' + escapeHtml(p.name) + '">';
+
       html +=
-        '<div class="col-md-6 col-sm-6 col-xs-12">' +
+        '<div class="col-md-6 col-sm-6 col-xs-12 yuyay-product-col">' +
         '<div class="product">' +
         '<div class="product-img" data-view-product="' + escapeHtml(p.id) + '">' +
-        '<img src="' + escapeHtml(imgSrc) + '" alt="' + escapeHtml(p.name) + '">' +
+        mediaHtml +
         (labels ? '<div class="product-label">' + labels + "</div>" : "") +
+        previewPill +
         "</div>" +
         '<div class="product-body">' +
         '<p class="product-category">' + escapeHtml(getCategoryName(p.category)) + "</p>" +
         '<h3 class="product-name"><a href="#" data-view-product="' + escapeHtml(p.id) + '">' + escapeHtml(p.name) + "</a></h3>" +
-        '<h4 class="product-price">' + formatPrice(p.price) + oldPriceHtml + "</h4>" +
-        '<div class="product-rating">' + stars + "</div>" +
-        '<div class="product-btns">' +
-        '<button type="button" class="' + (isWish ? "active-wish" : "") + '" data-toggle-wish="' + escapeHtml(p.id) + '" title="Favoritos">' +
-        '<i class="fa ' + (isWish ? "fa-heart" : "fa-heart-o") + '"></i>' +
-        '<span class="tooltipp">favorito</span>' +
-        "</button>" +
-        '<button type="button" data-open-custom="' + escapeHtml(p.category) + '" data-base-product="' + escapeHtml(p.name) + '" title="Pedir mejoras personalizadas">' +
-        '<i class="fa fa-magic"></i>' +
-        '<span class="tooltipp">personalizar</span>' +
-        "</button>" +
-        '<button type="button" data-view-product="' + escapeHtml(p.id) + '" title="Ver detalle">' +
-        '<i class="fa fa-eye"></i>' +
-        '<span class="tooltipp">ver detalle</span>' +
-        "</button>" +
-        "</div>" +
+        (p.description ? '<p class="yuyay-card-desc">' + escapeHtml(p.description) + "</p>" : "") +
+        (p.format ? '<div class="yuyay-card-meta"><span>' + escapeHtml(p.format) + "</span></div>" : "") +
         "</div>" +
         '<div class="add-to-cart">' +
-        '<button type="button" class="add-to-cart-btn" data-add-cart="' + escapeHtml(p.id) + '">' +
-        '<i class="fa fa-shopping-cart"></i> agregar al pedido' +
+        '<div class="yuyay-card-actions">' +
+        '<button type="button" data-view-product="' + escapeHtml(p.id) + '" class="add-to-cart-btn yuyay-btn-expand">' +
+        '<i class="fa fa-expand"></i> Ver más grande' +
         "</button>" +
+        '<button type="button" class="yuyay-btn-wish ' + (isWish ? "active-wish" : "") + '" data-toggle-wish="' + escapeHtml(p.id) + '" title="Guardar en favoritos">' +
+        '<i class="fa ' + (isWish ? "fa-heart" : "fa-heart-o") + '"></i>' +
+        "</button>" +
+        "</div>" +
         "</div>" +
         "</div>" +
         "</div>";
@@ -384,63 +351,8 @@
     setHtml("#yuyay-products-grid", html);
   }
 
-  function renderCartAndWish() {
-    var totalQty = state.cart.reduce(function (acc, item) {
-      return acc + item.qty;
-    }, 0);
-    setText("#yuyay-cart-qty", String(totalQty));
+  function renderWish() {
     setText("#yuyay-wish-qty", String(state.wishlist.length));
-
-    var listHtml = "";
-    var subtotal = 0;
-
-    if (!state.cart.length) {
-      listHtml = '<p class="text-muted text-center" style="padding: 16px 0; margin:0;">Tu pedido está vacío.</p>';
-    } else {
-      state.cart.forEach(function (entry) {
-        var p = state.config.products.find(function (x) {
-          return x.id === entry.id;
-        });
-        if (!p) return;
-        var lineTotal = Number(p.price) * entry.qty;
-        subtotal += lineTotal;
-        var imgSrc = p.image || getCategoryFallbackImage(p.category);
-
-        listHtml +=
-          '<div class="product-widget">' +
-          '<div class="product-img"><img src="' + escapeHtml(imgSrc) + '" alt="' + escapeHtml(p.name) + '"></div>' +
-          '<div class="product-body">' +
-          '<h3 class="product-name"><a href="#" data-view-product="' + escapeHtml(p.id) + '">' + escapeHtml(p.name) + "</a></h3>" +
-          '<h4 class="product-price"><span class="qty">' + entry.qty + "x</span>" + formatPrice(p.price) + "</h4>" +
-          "</div>" +
-          '<button type="button" class="delete" data-remove-cart="' + escapeHtml(p.id) + '" title="Quitar">' +
-          '<i class="fa fa-close"></i></button>' +
-          "</div>";
-      });
-    }
-
-    setHtml("#yuyay-cart-list", listHtml);
-    setText("#yuyay-cart-count-text", totalQty + (totalQty === 1 ? " diseño seleccionado" : " diseños seleccionados"));
-    setText("#yuyay-cart-subtotal", "SUBTOTAL: " + formatPrice(subtotal));
-
-    var waOrderBtn = document.getElementById("yuyay-cart-wa-btn");
-    if (waOrderBtn) {
-      var lines = state.cart
-        .map(function (entry) {
-          var p = state.config.products.find(function (x) {
-            return x.id === entry.id;
-          });
-          if (!p) return null;
-          return "- " + entry.qty + "x " + p.name + " (" + formatPrice(Number(p.price) * entry.qty) + ")";
-        })
-        .filter(Boolean);
-      var msg =
-        "Hola " +
-        ((state.config.brand && state.config.brand.name) || "Yuyay") +
-        ", quisiera realizar el siguiente pedido:\n" +
-        (lines.length ? lines.join("\n") + "\nSubtotal base estimado: " + formatPrice(subtotal) : "(Sin productos aún)");
-      waOrderBtn.href = whatsappUrl(msg);
-    }
   }
 
   function renderUpgradesCheckboxes() {
@@ -561,7 +473,7 @@
     renderSidebarCategories();
     renderCustomRequestBanner();
     renderProducts();
-    renderCartAndWish();
+    renderWish();
     renderUpgradesCheckboxes();
     renderQuotesBadgeAndList();
     renderColorInputs();
@@ -600,20 +512,38 @@
         "</ul>";
     }
 
+    var waDetailUrl = whatsappUrl(
+      "Hola " +
+        ((state.config.brand && state.config.brand.name) || "Yuyay") +
+        ", me interesa el diseño: *" +
+        p.name +
+        "* (" +
+        getCategoryName(p.category) +
+        "). Quisiera consultar precio y disponibilidad."
+    );
+
+    var previewHtml = p.demoUrl
+      ? '<div style="position:relative; border-radius:12px; overflow:hidden; border:1px solid #cfe0d7; background:#07140f; box-shadow:0 12px 30px rgba(15,23,42,0.16);">' +
+        '<iframe src="' + escapeHtml(p.demoUrl) + '" title="' + escapeHtml(p.name) + '" style="width:100%; height:540px; border:0; display:block;" allowfullscreen></iframe>' +
+        "</div>" +
+        '<div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:8px; flex-wrap:wrap;">' +
+        '<span style="font-size:12px; color:#5b6970;"><i class="fa fa-hand-pointer-o"></i> Arrastra o toca la tarjeta para interactuar en 3D</span>' +
+        '<a href="' + escapeHtml(p.demoUrl) + '" target="_blank" rel="noopener" class="btn btn-default btn-sm" style="border-radius:999px; font-weight:600;">' +
+        '<i class="fa fa-external-link"></i> Abrir en pantalla completa' +
+        "</a>" +
+        "</div>"
+      : '<div style="background:#f8faf9; padding:12px; border-radius:10px; border:1px solid #dbe3df;">' +
+        '<img src="' + escapeHtml(imgSrc) + '" alt="' + escapeHtml(p.name) + '" style="max-width:100%; max-height:380px; object-fit:contain; border-radius:6px;">' +
+        "</div>";
+
     var bodyHtml =
       '<div class="row">' +
-      '<div class="col-sm-6 text-center" style="margin-bottom:15px;">' +
-      '<img src="' + escapeHtml(imgSrc) + '" alt="' + escapeHtml(p.name) + '" style="max-width:100%; border-radius:8px; border:1px solid #dbe3df;">' +
+      '<div class="' + (p.demoUrl ? "col-md-7" : "col-sm-6") + ' text-center" style="margin-bottom:15px;">' +
+      previewHtml +
       "</div>" +
-      '<div class="col-sm-6">' +
+      '<div class="' + (p.demoUrl ? "col-md-5" : "col-sm-6") + '">' +
       '<p class="text-uppercase text-muted" style="font-size:11px; margin-bottom:4px;">' + escapeHtml(getCategoryName(p.category)) + "</p>" +
       '<h3 style="margin-top:0;">' + escapeHtml(p.name) + "</h3>" +
-      '<h4 style="color: var(--yuyay-primary); font-size:22px; margin-bottom:10px;">' +
-      formatPrice(p.price) +
-      (p.oldPrice && Number(p.oldPrice) > Number(p.price)
-        ? ' <del style="color:#8d99ae; font-size:15px; font-weight:400;">' + formatPrice(p.oldPrice) + "</del>"
-        : "") +
-      "</h4>" +
       "<p>" + escapeHtml(p.description || "") + "</p>" +
       '<div class="yuyay-meta-row">' +
       (p.format ? '<span class="yuyay-meta-tag"><strong>Formato:</strong> ' + escapeHtml(p.format) + "</span>" : "") +
@@ -621,19 +551,21 @@
       "</div>" +
       featuresHtml +
       '<div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:16px;">' +
-      '<button type="button" class="primary-btn" data-add-cart="' + escapeHtml(p.id) + '" data-dismiss="modal">' +
-      '<i class="fa fa-shopping-cart"></i> Agregar' +
-      "</button>" +
-      '<button type="button" class="btn btn-warning" style="border-radius:40px; padding:11px 18px; font-weight:700; background:var(--yuyay-accent); border-color:var(--yuyay-accent); color:#fff;" data-dismiss="modal" data-open-custom="' + escapeHtml(p.category) + '" data-base-product="' + escapeHtml(p.name) + '">' +
-      '<i class="fa fa-magic"></i> Pedir mejoras' +
-      "</button>" +
+      '<a href="' + escapeHtml(waDetailUrl) + '" target="_blank" rel="noopener" class="btn btn-success" style="border-radius:40px; padding:11px 20px; font-weight:700; background:#25d366; border-color:#25d366; color:#fff;">' +
+      '<i class="fa fa-whatsapp"></i> Consultar por WhatsApp' +
+      "</a>" +
       "</div>" +
       "</div>" +
       "</div>";
 
     setHtml("#yuyay-product-modal-body", bodyHtml);
     if (window.jQuery) {
-      window.jQuery("#yuyay-product-modal").modal("show");
+      window.jQuery("#yuyay-product-modal")
+        .off("hidden.bs.modal.yuyayDemo")
+        .on("hidden.bs.modal.yuyayDemo", function () {
+          setHtml("#yuyay-product-modal-body", "");
+        })
+        .modal("show");
     }
   }
 
@@ -771,27 +703,6 @@
     }
   }
 
-  function addToCart(productId) {
-    var existing = state.cart.find(function (x) {
-      return x.id === productId;
-    });
-    if (existing) {
-      existing.qty += 1;
-    } else {
-      state.cart.push({ id: productId, qty: 1 });
-    }
-    saveJson(STORAGE_KEY_CART, state.cart);
-    renderCartAndWish();
-  }
-
-  function removeFromCart(productId) {
-    state.cart = state.cart.filter(function (x) {
-      return x.id !== productId;
-    });
-    saveJson(STORAGE_KEY_CART, state.cart);
-    renderCartAndWish();
-  }
-
   function toggleWish(productId) {
     var idx = state.wishlist.indexOf(productId);
     if (idx === -1) {
@@ -801,7 +712,7 @@
     }
     saveJson(STORAGE_KEY_WISH, state.wishlist);
     renderProducts();
-    renderCartAndWish();
+    renderWish();
   }
 
   function openManageModal(tab) {
@@ -850,15 +761,6 @@
       });
     }
 
-    var cartDropdown = document.querySelector(".cart-dropdown");
-    if (cartDropdown) {
-      cartDropdown.addEventListener("click", function (e) {
-        if (!e.target.closest("[data-remove-cart]") && !e.target.closest("[data-view-product]") && !e.target.closest("[data-category]")) {
-          e.stopPropagation();
-        }
-      });
-    }
-
     document.addEventListener("click", function (e) {
       var catEl = e.target.closest("[data-category]");
       if (catEl && catEl.tagName !== "SELECT") {
@@ -892,20 +794,6 @@
       if (viewEl) {
         e.preventDefault();
         openProductModal(viewEl.getAttribute("data-view-product"));
-        return;
-      }
-
-      var addEl = e.target.closest("[data-add-cart]");
-      if (addEl) {
-        e.preventDefault();
-        addToCart(addEl.getAttribute("data-add-cart"));
-        return;
-      }
-
-      var remEl = e.target.closest("[data-remove-cart]");
-      if (remEl) {
-        e.preventDefault();
-        removeFromCart(remEl.getAttribute("data-remove-cart"));
         return;
       }
 
@@ -1025,11 +913,31 @@
         saveJson(STORAGE_KEY_QUOTES, state.quotes);
         renderQuotesBadgeAndList();
 
+        var matchedProduct = baseProduct
+          ? state.config.products.find(function (p) {
+              return p.name && p.name.toLowerCase() === baseProduct.toLowerCase();
+            })
+          : null;
+        var refImageUrl = "";
+        if (matchedProduct && matchedProduct.image) {
+          if (/^https?:\/\//i.test(matchedProduct.image)) {
+            refImageUrl = matchedProduct.image;
+          } else if (window.location && window.location.href) {
+            try {
+              refImageUrl = new URL(matchedProduct.image, window.location.href).href;
+            } catch (err) {
+              refImageUrl = matchedProduct.image;
+            }
+          }
+        }
+
         var waMsg =
           "Hola Yuyay, quiero solicitar un *diseño personalizado / mejoras*:\n" +
           "- Nombre: " + clientName + "\n" +
           "- Categoría: " + getCategoryName(category) + "\n" +
           (baseProduct ? "- Diseño base: " + baseProduct + "\n" : "") +
+          (matchedProduct ? "- Código: " + matchedProduct.id + "\n" : "") +
+          (refImageUrl ? "- Imagen de referencia: " + refImageUrl + "\n" : "") +
           (cardTitle ? "- Título en tarjeta: " + cardTitle + "\n" : "") +
           (cardMessage ? "- Mensaje: " + cardMessage + "\n" : "") +
           (cardSender ? "- Firma: " + cardSender + "\n" : "") +
@@ -1037,19 +945,13 @@
           (eventDate ? "- Fecha del evento: " + eventDate + "\n" : "") +
           (checked.length ? "- Mejoras solicitadas: " + checked.join(", ") + "\n" : "") +
           (details ? "- Notas extra: " + details + "\n" : "") +
-          "Quedo atento a su cotización.";
+          "Quedo atento a su respuesta.";
 
         reqForm.reset();
         updateLivePreview();
         if (window.jQuery) window.jQuery("#yuyay-custom-modal").modal("hide");
 
-        if (
-          confirm(
-            "¡Solicitud registrada en el panel de administrador (Cotizaciones)!\n\n¿Deseas enviarla también ahora mismo por WhatsApp?"
-          )
-        ) {
-          window.open(whatsappUrl(waMsg), "_blank");
-        }
+        window.open(whatsappUrl(waMsg), "_blank", "noopener");
       });
     }
 

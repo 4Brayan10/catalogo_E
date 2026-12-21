@@ -12,6 +12,12 @@
  */
 
 window.YUYAY_CONFIG = {
+  // 0. ACCESO AL MODO ADMINISTRADOR (admin.html)
+  // Cambia esta clave cuando quieras. Nota: es una protección visual de acceso local.
+  admin: {
+    pin: "yuyay2026",
+  },
+
   // 1. DATOS DE LA EMPRESA
   brand: {
     name: "Yuyay",
@@ -20,15 +26,15 @@ window.YUYAY_CONFIG = {
     logo: "img/yuyay/logo-yuyay-navidad.jpg",
     description:
       "En Yuyay creamos tarjetas electrónicas personalizadas, invitaciones digitales para todo tipo de eventos y catálogos interactivos. Momentos que cobran vida.",
-    phoneDisplay: "+591 70000000", // Cambia por tu número real
-    whatsappNumber: "59170000000", // Solo dígitos, con código de país (sin + ni espacios)
+    phoneDisplay: "+591 61199751",
+    whatsappNumber: "59161199751", // Solo dígitos, con código de país (sin + ni espacios)
     email: "contacto@yuyay.com", // Cambia por tu correo real
     location: "Bolivia", // Cambia por tu ciudad / país
     currency: "Bs.", // Cambia por "$", "USD", "S/", "ARS$", etc.
     social: {
       facebook: "#",
       instagram: "#",
-      whatsapp: "https://wa.me/59170000000",
+      whatsapp: "https://wa.me/59161199751",
     },
   },
 
@@ -139,6 +145,48 @@ window.YUYAY_CONFIG = {
   // 5. DISEÑOS / PRODUCTOS DEL CATÁLOGO
   products: [
     // --- Tarjetas navideñas ---
+    {
+      id: "nav-carta-verde-3d",
+      name: "Tarjeta Navideña 3D — La Carta Verde",
+      category: "tarjetas-navidenas",
+      price: 55,
+      oldPrice: 70,
+      badge: "3D Interactivo",
+      sale: "Nuevo",
+      rating: 5,
+      format: "Tarjeta Web 3D Interactiva + Enlace único",
+      delivery: "24 horas",
+      image: "img/yuyay/nav-familiar.svg",
+      demoUrl: "demos/tarjeta-navidad-carta-verde.html",
+      description:
+        "Sobre y tarjeta navideña interactiva en 3D con nieve animada, sello dorado y apertura realista. Ideal para enviar por WhatsApp.",
+      features: [
+        "Animación 3D interactiva al tocar o arrastrar",
+        "Personalización de remitente, destinatario y dedicatoria",
+        "Compatible con celulares y computadoras sin instalar nada",
+      ],
+    },
+    {
+      id: "nav-invitacion-evento-3d",
+      name: "Invitación Navideña 3D — Evento de Nochebuena",
+      category: "tarjetas-navidenas",
+      price: 65,
+      oldPrice: 85,
+      badge: "3D Interactivo",
+      sale: "Evento",
+      rating: 5,
+      format: "Invitación Web 3D + Confirmación WhatsApp",
+      delivery: "24 horas",
+      image: "img/yuyay/nav-dorada.svg",
+      demoUrl: "demos/invitacion-navidad-3d.html",
+      description:
+        "Invitación navideña en 3D para fiestas o cenas de Nochebuena con escena interactiva, detalles del evento y botón directo de confirmación.",
+      features: [
+        "Escena 3D interactiva con tarjeta abatible",
+        "Incluye fecha, hora, lugar y código de vestimenta",
+        "Botón integrado de confirmación (RSVP) por WhatsApp",
+      ],
+    },
     {
       id: "nav-clasica-dorada",
       name: "Tarjeta Navideña Clásica Dorada",

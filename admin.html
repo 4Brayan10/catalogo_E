@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Yuyay | Modo Administrador</title>
+
+    <link
+      href="https://fonts.googleapis.com/css?family=Montserrat:400,500,600,700"
+      rel="stylesheet"
+    />
+    <link type="text/css" rel="stylesheet" href="css/bootstrap.min.css" />
+    <link rel="stylesheet" href="css/font-awesome.min.css" />
+    <link type="text/css" rel="stylesheet" href="css/style.css" />
+    <link type="text/css" rel="stylesheet" href="css/yuyay-theme.css" />
+    <style>
+      body {
+        background: #f4f7f5;
+      }
+      .yuyay-admin-header {
+        background: var(--yuyay-top-header-bg);
+        color: #fff;
+        padding: 14px 0;
+        border-bottom: 3px solid var(--yuyay-accent);
+        margin-bottom: 24px;
+      }
+      .yuyay-admin-card {
+        background: #fff;
+        border: 1px solid var(--yuyay-border);
+        border-radius: 12px;
+        padding: 22px;
+        margin-bottom: 22px;
+        box-shadow: 0 4px 16px rgba(11, 36, 29, 0.06);
+      }
+      .yuyay-login-box {
+        max-width: 420px;
+        margin: 56px auto;
+        text-align: center;
+      }
+      .yuyay-stat-box {
+        background: var(--yuyay-surface);
+        border: 1px solid var(--yuyay-border);
+        border-radius: 10px;
+        padding: 14px 16px;
+        text-align: center;
+        margin-bottom: 16px;
+      }
+      .yuyay-stat-box .num {
+        font-size: 26px;
+        font-weight: 700;
+        color: var(--yuyay-primary);
+      }
+      .yuyay-stat-box .lbl {
+        font-size: 12px;
+        color: var(--yuyay-muted);
+        text-transform: uppercase;
+        letter-spacing: 0.6px;
+      }
+      .yuyay-admin-list-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 10px 12px;
+        border: 1px solid var(--yuyay-border);
+        border-radius: 8px;
+        margin-bottom: 8px;
+        background: #fff;
+      }
+      .yuyay-admin-list-row img {
+        width: 54px;
+        height: 38px;
+        object-fit: cover;
+        border-radius: 5px;
+        border: 1px solid var(--yuyay-border);
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Barra superior exclusiva de Administrador -->
+    <div class="yuyay-admin-header">
+      <div class="container">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;">
+          <div style="display:flex; align-items:center; gap:12px;">
+            <span style="background:#fff; padding:4px 8px; border-radius:8px;">
+              <img src="img/yuyay/logo-yuyay-navidad.jpg" alt="Yuyay" style="height:36px; width:auto;" />
+            </span>
+            <div>
+              <strong style="font-size:16px; letter-spacing:0.5px;">Yuyay · Modo Administrador</strong><br />
+              <small style="color:rgba(255,255,255,0.75);">Gestión de categorías, diseños, catálogos y cotizaciones</small>
+            </div>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <a href="index.html" class="yuyay-btn-outline-light" style="padding:8px 16px; font-size:12px;">
+              <i class="fa fa-external-link"></i> Ver catálogo cliente
+            </a>
+            <button type="button" id="yuyay-admin-logout" class="btn btn-danger" style="border-radius:30px; padding:8px 16px; font-size:12px; display:none;">
+              <i class="fa fa-sign-out"></i> Cerrar sesión
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <!-- PANTALLA DE ACCESO (PIN) -->
+      <div id="yuyay-admin-login" class="yuyay-admin-card yuyay-login-box">
+        <img src="img/yuyay/logo-yuyay-navidad.jpg" alt="Yuyay" style="max-height:84px; margin-bottom:14px;" />
+        <h3 style="margin-top:0;">Acceso Administrador</h3>
+        <p class="text-muted" style="font-size:13px;">
+          Ingresa tu clave para aumentar categorías, diseños, catálogos y cotizar pedidos personalizados.
+        </p>
+        <form id="yuyay-login-form" style="margin-top:16px;">
+          <div class="form-group">
+            <input
+              type="password"
+              class="form-control text-center"
+              id="yuyay-login-pin"
+              placeholder="Clave de acceso"
+              required
+              style="font-size:16px; height:44px;"
+            />
+          </div>
+          <p id="yuyay-login-error" class="text-danger" style="font-size:12px; display:none;">
+            Clave incorrecta. Intenta nuevamente.
+          </p>
+          <button type="submit" class="primary-btn" style="width:100%;">
+            <i class="fa fa-unlock-alt"></i> Entrar al panel
+          </button>
+        </form>
+        <p class="text-muted" style="font-size:11px; margin-top:14px;">
+          Clave inicial configurable en <code>js/catalog-data.js</code>: <code>yuyay2026</code>
+        </p>
+        <a href="index.html" style="font-size:12px;"><i class="fa fa-arrow-left"></i> Volver al catálogo público</a>
+      </div>
+
+      <!-- PANEL PRINCIPAL DE ADMINISTRADOR -->
+      <div id="yuyay-admin-panel" style="display:none;">
+        <!-- Resumen rápido -->
+        <div class="row">
+          <div class="col-xs-4">
+            <div class="yuyay-stat-box">
+              <div class="num" id="stat-categories">0</div>
+              <div class="lbl">Categorías</div>
+            </div>
+          </div>
+          <div class="col-xs-4">
+            <div class="yuyay-stat-box">
+              <div class="num" id="stat-products">0</div>
+              <div class="lbl">Diseños / Catálogos</div>
+            </div>
+          </div>
+          <div class="col-xs-4">
+            <div class="yuyay-stat-box">
+              <div class="num" id="stat-quotes">0</div>
+              <div class="lbl">Cotizaciones</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="yuyay-admin-card">
+          <ul class="nav nav-tabs yuyay-admin-tabs" role="tablist">
+            <li role="presentation" class="active">
+              <a href="#adm-quotes" role="tab" data-toggle="tab">
+                <i class="fa fa-inbox"></i> Cotizaciones (<span id="adm-quotes-count">0</span>)
+              </a>
+            </li>
+            <li role="presentation">
+              <a href="#adm-categories" role="tab" data-toggle="tab">
+                <i class="fa fa-folder-open-o"></i> Categorías
+              </a>
+            </li>
+            <li role="presentation">
+              <a href="#adm-products" role="tab" data-toggle="tab">
+                <i class="fa fa-plus-square-o"></i> Diseños y Catálogos
+              </a>
+            </li>
+            <li role="presentation">
+              <a href="#adm-colors" role="tab" data-toggle="tab">
+                <i class="fa fa-paint-brush"></i> Colores y Exportar
+              </a>
+            </li>
+          </ul>
+
+          <div class="tab-content" style="padding-top:10px;">
+            <!-- TAB: COTIZACIONES -->
+            <div role="tabpanel" class="tab-pane active" id="adm-quotes">
+              <p class="text-muted" style="font-size:13px;">
+                Aquí llegan todas las solicitudes de <strong>mejoras y diseños personalizados</strong> enviadas por los clientes desde el catálogo. Asigna un precio privado y responde por WhatsApp.
+              </p>
+              <div id="adm-quotes-list"></div>
+            </div>
+
+            <!-- TAB: CATEGORÍAS -->
+            <div role="tabpanel" class="tab-pane" id="adm-categories">
+              <div class="row">
+                <div class="col-md-5">
+                  <h4>Aumentar nueva categoría</h4>
+                  <form id="adm-add-category-form">
+                    <div class="form-group">
+                      <label for="adm-cat-name">Nombre de la categoría *</label>
+                      <input type="text" class="form-control" id="adm-cat-name" required placeholder="Ej: Aniversarios, Baby Shower, Año Nuevo..." />
+                    </div>
+                    <div class="form-group">
+                      <label for="adm-cat-short">Nombre corto</label>
+                      <input type="text" class="form-control" id="adm-cat-short" placeholder="Ej: Aniversarios" />
+                    </div>
+                    <div class="form-group">
+                      <label for="adm-cat-icon">Icono</label>
+                      <select class="form-control" id="adm-cat-icon">
+                        <option value="fa-envelope-open-o">Sobre / Invitación</option>
+                        <option value="fa-snowflake-o">Navidad / Festivo</option>
+                        <option value="fa-heart-o">Boda / Especial</option>
+                        <option value="fa-star-o">XV Años / Destacado</option>
+                        <option value="fa-birthday-cake">Cumpleaños</option>
+                        <option value="fa-graduation-cap">Graduación</option>
+                        <option value="fa-briefcase">Eventos empresariales</option>
+                        <option value="fa-book">Catálogo</option>
+                      </select>
+                    </div>
+                    <div class="form-group">
+                      <label for="adm-cat-desc">Descripción</label>
+                      <textarea class="form-control" id="adm-cat-desc" rows="2" placeholder="Breve descripción..."></textarea>
+                    </div>
+                    <button type="submit" class="primary-btn">
+                      <i class="fa fa-plus"></i> Agregar categoría
+                    </button>
+                  </form>
+                </div>
+                <div class="col-md-7">
+                  <h4>Categorías actuales</h4>
+                  <div id="adm-categories-list"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- TAB: DISEÑOS Y CATÁLOGOS -->
+            <div role="tabpanel" class="tab-pane" id="adm-products">
+              <div class="row">
+                <div class="col-md-5">
+                  <h4>Agregar nuevo diseño / catálogo</h4>
+                  <form id="adm-add-product-form">
+                    <div class="form-group">
+                      <label for="adm-prod-name">Nombre del diseño *</label>
+                      <input type="text" class="form-control" id="adm-prod-name" required placeholder="Ej: Invitación Esmeralda Dorada" />
+                    </div>
+                    <div class="form-group">
+                      <label for="adm-prod-category">Categoría *</label>
+                      <select class="form-control" id="adm-prod-category" required></select>
+                    </div>
+                    <div class="form-group">
+                      <label for="adm-prod-format">Formato de entrega</label>
+                      <input type="text" class="form-control" id="adm-prod-format" placeholder="Ej: Imagen HD + PDF + Enlace web" />
+                    </div>
+                    <div class="form-group">
+                      <label for="adm-prod-delivery">Tiempo estimado</label>
+                      <input type="text" class="form-control" id="adm-prod-delivery" placeholder="Ej: 24 a 48 horas" />
+                    </div>
+                    <div class="form-group">
+                      <label for="adm-prod-image">Ruta o URL de imagen (opcional)</label>
+                      <input type="text" class="form-control" id="adm-prod-image" placeholder="Ej: img/yuyay/mi-diseno.png" />
+                    </div>
+                    <div class="form-group">
+                      <label for="adm-prod-desc">Descripción</label>
+                      <textarea class="form-control" id="adm-prod-desc" rows="2" placeholder="Qué incluye este diseño..."></textarea>
+                    </div>
+                    <button type="submit" class="primary-btn">
+                      <i class="fa fa-plus"></i> Agregar diseño
+                    </button>
+                  </form>
+                </div>
+                <div class="col-md-7">
+                  <h4>Diseños actuales</h4>
+                  <div id="adm-products-list"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- TAB: COLORES Y EXPORTAR -->
+            <div role="tabpanel" class="tab-pane" id="adm-colors">
+              <p class="text-muted" style="font-size:13px;">
+                Cambia la paleta de colores cuando termine la temporada navideña o cuando quieras probar otra combinación. Los cambios se reflejan en el catálogo cliente.
+              </p>
+              <div class="yuyay-color-row">
+                <input type="color" id="adm-color-primary" value="#0E4D3A" />
+                <span><strong>Color Principal</strong> (verde esmeralda)</span>
+              </div>
+              <div class="yuyay-color-row">
+                <input type="color" id="adm-color-primary-dark" value="#093326" />
+                <span><strong>Principal Oscuro</strong> (hover y contrastes)</span>
+              </div>
+              <div class="yuyay-color-row">
+                <input type="color" id="adm-color-accent" value="#C99A2E" />
+                <span><strong>Color de Acento</strong> (dorado metálico)</span>
+              </div>
+              <div class="yuyay-color-row">
+                <input type="color" id="adm-color-nav" value="#0E2B22" />
+                <span><strong>Barra de Navegación</strong></span>
+              </div>
+              <div class="yuyay-color-row">
+                <input type="color" id="adm-color-footer" value="#0B241D" />
+                <span><strong>Fondo del Pie de Página</strong></span>
+              </div>
+
+              <hr />
+              <div style="display:flex; flex-wrap:wrap; gap:8px;">
+                <button type="button" class="primary-btn" id="adm-apply-colors">
+                  <i class="fa fa-check"></i> Aplicar colores
+                </button>
+                <button type="button" class="btn btn-default" style="border-radius:40px; padding:10px 18px;" id="adm-export-config">
+                  <i class="fa fa-download"></i> Descargar catalog-data.js
+                </button>
+                <button type="button" class="btn btn-link text-danger" id="adm-reset-config">
+                  Restablecer valores de fábrica
+                </button>
+              </div>
+              <p class="text-muted" style="font-size:12px; margin-top:12px;">
+                <strong>Consejo:</strong> Para publicar los cambios para todos tus clientes, pulsa <em>Descargar catalog-data.js</em> y reemplaza el archivo <code>js/catalog-data.js</code> en tu hosting o GitHub.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="js/jquery.min.js"></script>
+    <script src="js/bootstrap.min.js"></script>
+    <script src="js/catalog-data.js"></script>
+    <script src="js/yuyay-admin.js"></script>
+  </body>
+</html>

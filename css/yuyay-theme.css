@@ -808,14 +808,592 @@ a:focus,
   top: 0;
 }
 
+/* =====================================================================
+   CAPA PREMIUM / MODERNA YUYAY - ESTILO BOUTIQUE DIGITAL
+   ===================================================================== */
+.yuyay-hero {
+  background:
+    radial-gradient(circle at 82% 18%, rgba(201, 154, 46, 0.28) 0%, rgba(201, 154, 46, 0) 42%),
+    radial-gradient(circle at 12% 85%, rgba(184, 29, 36, 0.16) 0%, rgba(184, 29, 36, 0) 40%),
+    linear-gradient(128deg, #071b15 0%, #0e4d3a 62%, #17624b 100%);
+  padding: 54px 0 46px;
+  overflow: hidden;
+  border-bottom: 3px solid rgba(201, 154, 46, 0.45);
+}
+
+.yuyay-hero h1 {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.3px;
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.22);
+}
+
+.yuyay-hero-perks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-top: 26px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  font-size: 13px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.yuyay-hero-perks i {
+  color: #f3d27a;
+  margin-right: 6px;
+}
+
+.yuyay-color-note {
+  backdrop-filter: blur(6px);
+  letter-spacing: 0.4px;
+}
+
+#header {
+  box-shadow: 0 4px 20px rgba(11, 36, 29, 0.06);
+}
+
+.header-search form .input-select,
+.header-search form .input {
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.header-search form .input:focus,
+.header-search form .input-select:focus {
+  outline: none;
+  border-color: var(--yuyay-primary);
+  box-shadow: 0 0 0 3px rgba(14, 77, 58, 0.12);
+}
+
+.primary-btn {
+  box-shadow: 0 6px 18px rgba(14, 77, 58, 0.22);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.primary-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(14, 77, 58, 0.3);
+}
+
+/* Sidebar elegante con indicador dorado */
+.yuyay-cat-panel {
+  border-radius: 16px;
+  box-shadow: 0 12px 32px rgba(11, 36, 29, 0.14);
+}
+
+.yuyay-cat-list-item {
+  position: relative;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.yuyay-cat-list-item:hover {
+  transform: translateX(4px);
+}
+
+.yuyay-cat-list-item.active {
+  background: linear-gradient(90deg, #0e4d3a 0%, #165e47 100%);
+  border-left: 4px solid var(--yuyay-accent);
+  padding-left: 14px;
+}
+
+/* Título de sección con tipografía editorial */
+.section-title .title {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 28px;
+  text-transform: none;
+  letter-spacing: 0.2px;
+}
+
+/* Banner de personalización más llamativo */
+.yuyay-custom-banner {
+  background:
+    radial-gradient(circle at 95% 20%, rgba(201, 154, 46, 0.16) 0%, rgba(201, 154, 46, 0) 45%),
+    linear-gradient(135deg, #f8faf8 0%, #fffaf0 100%);
+  border: 1px solid rgba(201, 154, 46, 0.55);
+  border-left: 5px solid var(--yuyay-accent);
+  border-radius: 14px;
+  box-shadow: 0 8px 24px rgba(11, 36, 29, 0.06);
+  padding: 20px 24px;
+}
+
+.yuyay-custom-banner h4 {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 19px;
+}
+
+/* Tarjetas modernas con elevación y zoom suave */
+@keyframes yuyayFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.yuyay-products-grid .product {
+  border-radius: 16px;
+  border: 1px solid rgba(14, 77, 58, 0.1);
+  box-shadow: 0 6px 22px rgba(11, 36, 29, 0.06);
+  transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+  animation: yuyayFadeUp 0.42s ease both;
+}
+
+.yuyay-products-grid .product:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 36px rgba(11, 36, 29, 0.14);
+  border-color: rgba(201, 154, 46, 0.65);
+}
+
+.yuyay-products-grid .product .product-img {
+  padding: 14px;
+  background: linear-gradient(180deg, #f4f7f5 0%, #edf2ef 100%);
+  overflow: hidden;
+}
+
+.yuyay-products-grid .product .product-img img {
+  border-radius: 10px;
+  transition: transform 0.35s ease;
+}
+
+.yuyay-products-grid .product:hover .product-img img {
+  transform: scale(1.045);
+}
+
+.yuyay-products-grid .product .product-label > span {
+  border-radius: 20px;
+  padding: 3px 10px;
+  font-size: 10px;
+  letter-spacing: 0.6px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.14);
+}
+
+.yuyay-products-grid .product .product-name {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 17px;
+  text-transform: none;
+  letter-spacing: 0.1px;
+}
+
+.yuyay-products-grid .product .product-btns > button {
+  background: #f4f7f5;
+  border-radius: 50%;
+  border: 1px solid #e1e8e4;
+  margin: 0 2px;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.yuyay-products-grid .product .product-btns > button:hover {
+  background: var(--yuyay-primary);
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+.yuyay-products-grid .product .add-to-cart .add-to-cart-btn {
+  border-radius: 40px;
+  font-size: 12px;
+  letter-spacing: 0.5px;
+  height: 42px;
+  box-shadow: 0 6px 16px rgba(15, 61, 46, 0.24);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.yuyay-products-grid .product .add-to-cart .add-to-cart-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(15, 61, 46, 0.36);
+  filter: brightness(1.06);
+}
+
+/* Mejoras visuales de tarjetas del catálogo */
+@media (min-width: 1200px) {
+  #catalogo > .container {
+    width: min(94vw, 1380px);
+  }
+}
+
+#yuyay-product-modal .modal-dialog {
+  width: min(95vw, 1140px);
+  margin: 24px auto;
+}
+
+.yuyay-products-grid {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.yuyay-products-grid::before,
+.yuyay-products-grid::after {
+  content: none;
+}
+
+.yuyay-products-grid .yuyay-product-col {
+  display: flex;
+  margin-bottom: 30px;
+}
+
+.yuyay-products-grid .product {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  margin-bottom: 0;
+  border-radius: 16px;
+  border: 1px solid #dfe7e2;
+  box-shadow: 0 8px 24px rgba(11, 36, 29, 0.07);
+}
+
+.yuyay-products-grid .product .product-img {
+  position: relative;
+  height: 340px;
+  padding: 8px;
+  cursor: pointer;
+}
+
 @media (max-width: 767px) {
+  .yuyay-products-grid .product .product-img {
+    height: 280px;
+  }
+}
+
+.yuyay-products-grid .product .yuyay-card-frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #07140f;
+}
+
+.yuyay-products-grid .product .yuyay-card-frame iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+  pointer-events: none;
+}
+
+.yuyay-products-grid .product .yuyay-preview-pill {
+  position: absolute;
+  bottom: 18px;
+  left: 18px;
+  z-index: 2;
+  background: rgba(15, 23, 42, 0.8);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 5px 11px;
+  border-radius: 999px;
+  backdrop-filter: blur(4px);
+}
+
+.yuyay-products-grid .product .yuyay-preview-pill.is-3d {
+  background: rgba(15, 61, 46, 0.92);
+  font-weight: 700;
+  border: 1px solid rgba(212, 164, 60, 0.45);
+}
+
+.yuyay-products-grid .product .product-body {
+  flex: 1;
+  min-height: 0;
+  padding: 18px 18px 10px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+}
+
+.yuyay-products-grid .product .product-body .product-name {
+  margin: 4px 0 8px;
+  line-height: 1.35;
+}
+
+.yuyay-products-grid .product .yuyay-card-desc {
+  font-size: 13px;
+  line-height: 1.5;
+  color: #5b6970;
+  margin: 0 0 10px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.yuyay-products-grid .product .yuyay-card-meta {
+  margin-top: auto;
+  padding-top: 4px;
+}
+
+.yuyay-products-grid .product .yuyay-card-meta span {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  color: #0f3d2e;
+  background: #eef4f1;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.yuyay-products-grid .product .add-to-cart {
+  padding: 10px 18px 18px;
+  border-top: none;
+}
+
+.yuyay-products-grid .product .yuyay-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.yuyay-products-grid .product .yuyay-btn-expand {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: linear-gradient(135deg, #0f3d2e 0%, #175742 100%);
+  border: 1px solid #0f3d2e;
+  color: #fff;
+  text-transform: uppercase;
+}
+
+.yuyay-products-grid .product .yuyay-btn-expand i {
+  position: static;
+  opacity: 1;
+  visibility: visible;
+  font-size: 14px;
+}
+
+.yuyay-products-grid .product .yuyay-btn-wish {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid #dbe3df;
+  background: #f6f9f7;
+  color: #36454f;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.yuyay-products-grid .product .yuyay-btn-wish:hover {
+  border-color: #c9404b;
+  color: #c9404b;
+  background: #fff5f5;
+}
+
+.yuyay-products-grid .product .yuyay-btn-wish.active-wish {
+  color: #c9404b;
+  border-color: #c9404b;
+  background: #fff0f1;
+}
+
+/* Vista previa en vivo con tipografía editorial */
+.yuyay-live-card-title {
+  font-family: "Playfair Display", Georgia, serif;
+}
+
+/* Modal redondeado moderno */
+.modal-content {
+  border-radius: 16px;
+  overflow: hidden;
+  border: none;
+  box-shadow: 0 22px 60px rgba(11, 36, 29, 0.28);
+}
+
+.modal-header {
+  border-bottom: 1px solid var(--yuyay-border);
+}
+
+@media (max-width: 767px) {
+  .yuyay-hero {
+    padding: 32px 0 28px;
+  }
+
   .yuyay-hero h1 {
-    font-size: 24px;
+    font-size: 27px;
+  }
+
+  .yuyay-hero-perks {
+    justify-content: center;
+    gap: 10px 16px;
+    font-size: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .yuyay-products-grid .product,
+  .yuyay-products-grid .product .product-img img,
+  .yuyay-cat-list-item,
+  .primary-btn {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* =====================================================================
+   DISEÑO RESPONSIVO - CUALQUIER DISPOSITIVO (TABLET, MÓVIL, PANTALLA PEQUEÑA)
+   ===================================================================== */
+html,
+body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Tablet / pantallas medianas (<= 991px) */
+@media (max-width: 991px) {
+  #header .row {
+    display: block !important;
+  }
+
+  .header-logo {
+    text-align: center;
+    margin-bottom: 10px;
+  }
+
+  .yuyay-logo-link {
+    justify-content: center;
+  }
+
+  .header-search {
+    padding: 8px 0 12px;
+  }
+
+  .header-ctn {
+    float: none !important;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 18px;
+    padding: 6px 0 4px;
+  }
+
+  .header-ctn > div {
+    margin: 0 !important;
+  }
+
+  /* Categorías en formato compactado con scroll horizontal táctil */
+  .yuyay-cat-panel {
+    margin-bottom: 20px;
+  }
+
+  .yuyay-cat-list-item {
+    padding: 12px 15px;
+    font-size: 14px;
+  }
+
+  /* Vista previa del modal deja de ser sticky en tablet/móvil */
+  .yuyay-live-preview-wrap {
+    position: static;
+  }
+
+  .yuyay-live-card {
+    min-height: 320px;
+    padding: 20px 16px;
+  }
+
+  .yuyay-custom-modal-dialog {
+    width: 96%;
+    margin: 12px auto;
+  }
+
+  /* Pestañas del panel administrador desplazables */
+  .yuyay-admin-tabs {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    white-space: nowrap;
+  }
+
+  .yuyay-admin-tabs > li {
+    float: none;
+    flex: 0 0 auto;
+  }
+}
+
+/* Móviles (<= 767px) */
+@media (max-width: 767px) {
+  #top-header .header-links.pull-left,
+  #top-header .header-links.pull-right {
+    float: none !important;
+    text-align: center;
+  }
+
+  #top-header .header-links li {
+    display: inline-block;
+    margin: 2px 8px;
+    font-size: 11px;
   }
 
   .yuyay-logo-img {
-    max-height: 60px;
-    margin: 0 auto 10px;
+    max-height: 58px;
+    margin: 0 auto;
+  }
+
+  /* Buscador apilado limpio */
+  .header-search form {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .header-search form .input-select,
+  .header-search form .input,
+  .header-search form .search-btn {
+    width: 100% !important;
+    border-radius: 30px !important;
+    height: 40px;
+    margin: 0 !important;
+  }
+
+  /* Hero compacto */
+  .yuyay-hero {
+    padding: 28px 0;
+    text-align: center;
+  }
+
+  .yuyay-hero h1 {
+    font-size: 22px;
+    line-height: 1.3;
+  }
+
+  .yuyay-hero p {
+    font-size: 14px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .yuyay-hero-actions {
+    justify-content: center;
+  }
+
+  .yuyay-hero-actions .primary-btn,
+  .yuyay-hero-actions .yuyay-btn-outline-light {
+    width: 100%;
+    max-width: 300px;
+    text-align: center;
+  }
+
+  /* Banner de mejoras */
+  .yuyay-custom-banner {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
+    padding: 16px;
+  }
+
+  .yuyay-custom-banner .primary-btn {
+    width: 100%;
+    text-align: center;
   }
 
   .yuyay-toolbar {
@@ -823,8 +1401,91 @@ a:focus,
     align-items: stretch;
   }
 
-  .yuyay-custom-banner {
+  /* Tarjetas de catálogo */
+  .yuyay-products-grid .product .product-img {
+    height: 190px;
+  }
+
+  .yuyay-products-grid .product .product-body {
+    min-height: auto;
+  }
+
+  /* Checkboxes de mejoras en 1 columna cómoda */
+  .yuyay-upgrades-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Modal ancho cómodo */
+  .yuyay-live-card-title {
+    font-size: 19px;
+  }
+
+  .modal-body {
+    padding: 14px;
+  }
+
+  /* Panel administrador en móvil */
+  .yuyay-admin-list-row {
     flex-direction: column;
     align-items: flex-start;
+  }
+
+  .yuyay-login-box {
+    margin: 24px 12px;
+    padding: 18px;
+  }
+
+  /* Dropdown carrito centrado */
+  .cart-dropdown {
+    width: 280px !important;
+    right: -40px !important;
+  }
+
+  /* WhatsApp flotante más compacto */
+  .btn-whatsapp-yuyay {
+    width: 50px;
+    height: 50px;
+    font-size: 25px;
+    right: 16px;
+    bottom: 16px;
+  }
+
+  /* Footer centrado */
+  .footer {
+    text-align: center;
+    margin-bottom: 24px;
+  }
+}
+
+/* Teléfonos muy pequeños (<= 480px) */
+@media (max-width: 480px) {
+  .yuyay-hero h1 {
+    font-size: 19px;
+  }
+
+  .yuyay-stat-box .num {
+    font-size: 20px;
+  }
+
+  .yuyay-stat-box .lbl {
+    font-size: 10px;
+  }
+
+  .yuyay-live-card {
+    min-height: 270px;
+    padding: 16px 14px;
+  }
+
+  .yuyay-live-card-title {
+    font-size: 17px;
+  }
+
+  .yuyay-style-swatches {
+    justify-content: center;
+  }
+
+  .cart-dropdown {
+    width: 250px !important;
+    right: -20px !important;
   }
 }
